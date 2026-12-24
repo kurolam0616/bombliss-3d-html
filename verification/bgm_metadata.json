@@ -1,0 +1,11 @@
+{
+ "file": "bombliss_bgm.mp3",
+ "bytes": 696886,
+ "model": "acestep-ai/ace-step-1.5/text-to-audio",
+ "tags": "casual puzzle game bgm, chiptune, bright marimba, soft square lead, bouncy bass, 104 bpm, happy, loopable, instrumental",
+ "seed": 1890528536,
+ "raw_seconds": 66.02,
+ "loop_seconds": 58.04,
+ "lufs": -16.1,
+ "mp3_kbps": 96
+}
