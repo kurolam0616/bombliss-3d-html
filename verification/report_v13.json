@@ -1,0 +1,1074 @@
+{
+ "selftest": {
+  "pass": 70,
+  "fail": 0
+ },
+ "selftest.present": {
+  "ok": true,
+  "detail": "{'pass': 70, 'fail': 0, 'total': 70, 'details': [{'name': 'shapes_42_groups_11', 'ok': True, 'msg': 'ok'}, {'name': 'new_names_present', 'ok': True, 'msg': 'ok'"
+ },
+ "selftest.zero_fail_ge70": {
+  "ok": true,
+  "detail": "pass=70 fail=0 total=70"
+ },
+ "selftest_names": [
+  "shapes_42_groups_11",
+  "new_names_present",
+  "no_duplicate_geometry",
+  "pools_v12",
+  "custom_default_38",
+  "version_and_storage_v12",
+  "blast_1_cross_5",
+  "blast_2_crossp_9",
+  "blast_3_5x5_25",
+  "blast_4_7x7_49",
+  "blast_5_9x9_81",
+  "large_bomb_49",
+  "detrng_seed1_exact",
+  "no_rotate_export",
+  "blast_triggers_wave0",
+  "scoring_formula_exact",
+  "bfs_chain_2_waves",
+  "bfs_wave1_active",
+  "bfs_chain_completes",
+  "merge_2x2_permanent",
+  "allbomb_spawns_and_keeps_counter0",
+  "allbomb_quirk_persists_until_placed",
+  "allbomb_resets_counter_on_place",
+  "gameover_canFitAny_false",
+  "gameover_state_reached",
+  "custom_empty_fallback_dot",
+  "custom_11_chips_rendered",
+  "snapshot_exact_keys",
+  "scripted_20_steps_ran",
+  "seed_deterministic_replay",
+  "layout_landscape_orient",
+  "layout_landscape_fit_no_overlap",
+  "layout_portrait_orient",
+  "layout_portrait_board_ge_85pct",
+  "layout_portrait_fit_no_overlap_slots44",
+  "bomb_visual_shape",
+  "bigbomb_single_visual",
+  "bigbomb_survives_clear",
+  "visual_matches_grid",
+  "bomb_cube_geometry",
+  "flames_spawn_normal",
+  "flames_spawn_large",
+  "flames_lowperf_still_fire",
+  "lowperf_settings_active",
+  "highperf_settings_restored",
+  "lowperf_snapshot_identical",
+  "autoplay_seed2_ok",
+  "fx_pool_no_leak",
+  "ui_tap_path_places",
+  "v12_diff_keys",
+  "v12_casual_pools",
+  "v12_allbomb_interval",
+  "v12_custom_screen_options",
+  "v12_storage_v3",
+  "i18n_four_langs",
+  "i18n_switch_live",
+  "i18n_no_leak",
+  "guide_opens",
+  "guide_diagrams",
+  "bgm_element",
+  "bgm_toggle",
+  "bgm_play_on_gesture",
+  "v13_touch_lift",
+  "v13_invalid_release_keeps_drag",
+  "v13_tap_invalid_keeps_drag",
+  "v13_cancel_only_explicit",
+  "v13_float_piece_visible",
+  "v13_touch_targets",
+  "v13_mouse_invalid_keeps_drag",
+  "v13_strings_111"
+ ],
+ "version.ready": {
+  "ok": true,
+  "detail": [
+   "[ready] Bombliss-3D 1.3.0"
+  ]
+ },
+ "version.field": {
+  "ok": true,
+  "detail": "1.3.0"
+ },
+ "selftest.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "hooks.complete": {
+  "ok": true,
+  "detail": []
+ },
+ "i18n_hooks": {
+  "strings": true,
+  "t": true
+ },
+ "i18n.tables_complete": {
+  "ok": true,
+  "detail": {
+   "same_keys": true,
+   "exact_matches": 444,
+   "expected": 444
+  }
+ },
+ "lang_default": "en",
+ "i18n.default_lang": {
+  "ok": true,
+  "detail": "en"
+ },
+ "i18n.chip_switch_all4": {
+  "ok": true,
+  "detail": {
+   "ja": [
+    true,
+    "ja",
+    "ゲーム開始"
+   ],
+   "zh-Hans": [
+    true,
+    "zh-Hans",
+    "开始游戏"
+   ],
+   "zh-Hant": [
+    true,
+    "zh-Hant",
+    "開始遊戲"
+   ],
+   "en": [
+    true,
+    "en",
+    "START GAME"
+   ]
+  }
+ },
+ "i18n.html_lang_attr": {
+  "ok": true,
+  "detail": {
+   "ja": {
+    "clicked": true,
+    "lang": "ja",
+    "startBtn": "ゲーム開始",
+    "want": "ゲーム開始",
+    "htmlLang": "ja"
+   },
+   "zh-Hans": {
+    "clicked": true,
+    "lang": "zh-Hans",
+    "startBtn": "开始游戏",
+    "want": "开始游戏",
+    "htmlLang": "zh-Hans"
+   },
+   "zh-Hant": {
+    "clicked": true,
+    "lang": "zh-Hant",
+    "startBtn": "開始遊戲",
+    "want": "開始遊戲",
+    "htmlLang": "zh-Hant"
+   },
+   "en": {
+    "clicked": true,
+    "lang": "en",
+    "startBtn": "START GAME",
+    "want": "START GAME",
+    "htmlLang": "en"
+   }
+  }
+ },
+ "i18n.no_placeholders_title": {
+  "ok": true,
+  "detail": []
+ },
+ "settings_v3_title": "{\"bestScores\":{\"casual\":0,\"normal\":228,\"expert\":0,\"custom\":0},\"muted\":false,\"bgm\":true,\"lang\":\"en\"}",
+ "storage.v3_written": {
+  "ok": true,
+  "detail": "{\"bestScores\":{\"casual\":0,\"normal\":228,\"expert\":0,\"custom\":0},\"muted\":false,\"bgm\":true,\"lang\":\"en\"}"
+ },
+ "i18n.title_no_hscroll": {
+  "ok": true,
+  "detail": {
+   "zh-Hant": {
+    "sw": 1440,
+    "cw": 1440,
+    "text": "開始遊戲"
+   },
+   "zh-Hans": {
+    "sw": 1440,
+    "cw": 1440,
+    "text": "开始游戏"
+   },
+   "en": {
+    "sw": 1440,
+    "cw": 1440,
+    "text": "START GAME"
+   },
+   "ja": {
+    "sw": 1440,
+    "cw": 1440,
+    "text": "ゲーム開始"
+   }
+  }
+ },
+ "guide.button_present": {
+  "ok": true,
+  "detail": [
+   720,
+   636.96875,
+   422,
+   38
+  ]
+ },
+ "guide.opens": {
+  "ok": true,
+  "detail": "guide"
+ },
+ "guide_info": {
+  "title": "HOW TO PLAY",
+  "nSections": 9,
+  "nVisuals": 18,
+  "scrollH": 900,
+  "clientH": 900,
+  "text": "HOW TO PLAY\n×\n10×10 · Complete a row or column to blast\nThe basics\n\nA 10×10 board. Each turn, place one of the three pieces from the tray. Pieces do not fall an"
+ },
+ "guide.has_9_sections": {
+  "ok": true,
+  "detail": 9
+ },
+ "guide.has_diagrams": {
+  "ok": true,
+  "detail": 18
+ },
+ "guide.follows_language": {
+  "ok": true,
+  "detail": [
+   "遊び方",
+   "×",
+   "10×10 · 一行または一列を埋めると爆発",
+   "基本ルール",
+   "盤面は 10×10。毎ターン、トレイの 3 つのピースから 1 つを盤面に置きます。ピースは落下せず、回転もできません。一行または一列を埋めると爆発します。",
+   "→"
+  ]
+ },
+ "guide.esc_closes": {
+  "ok": true,
+  "detail": "title"
+ },
+ "guide_console": [],
+ "guide.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "bgm_state": {
+  "enabled": true,
+  "playing": true,
+  "volume": 0.32,
+  "currentTime": 7.621223,
+  "duration": 58,
+  "muted": false
+ },
+ "bgm.state_shape": {
+  "ok": true,
+  "detail": {
+   "enabled": true,
+   "playing": true,
+   "volume": 0.32,
+   "currentTime": 7.621223,
+   "duration": 58,
+   "muted": false
+  }
+ },
+ "bgm_audio_el": {
+  "id": "bgm",
+  "srcPrefix": "data:audio/mpeg;base64,SUQzBAA",
+  "srcLen": 929207,
+  "loop": true,
+  "vol": 0.32,
+  "paused": false,
+  "duration": 58,
+  "readyState": 4
+ },
+ "bgm.audio_element": {
+  "ok": true,
+  "detail": {
+   "id": "bgm",
+   "srcPrefix": "data:audio/mpeg;base64,SUQzBAA",
+   "srcLen": 929207,
+   "loop": true,
+   "vol": 0.32,
+   "paused": false,
+   "duration": 58,
+   "readyState": 4
+  }
+ },
+ "bgm.duration_ok": {
+  "ok": true,
+  "detail": {
+   "audio_duration": 58,
+   "hook_duration": 58
+  }
+ },
+ "bgm_toggle": {
+  "off": {
+   "enabled": false,
+   "playing": false,
+   "volume": 0.32,
+   "currentTime": 7.623543,
+   "duration": 58,
+   "muted": false
+  },
+  "on": {
+   "enabled": true,
+   "playing": true,
+   "volume": 0.32,
+   "currentTime": 8.026648,
+   "duration": 58,
+   "muted": false
+  },
+  "ls_off": false,
+  "ls_on": true,
+  "audio_after_on": {
+   "paused": false,
+   "vol": 0.32
+  }
+ },
+ "bgm.hook_toggle": {
+  "ok": true,
+  "detail": {
+   "off": false,
+   "on": true,
+   "ls": [
+    false,
+    true
+   ]
+  }
+ },
+ "bgm.playing_after_toggle_on": {
+  "ok": true,
+  "detail": {
+   "hook_playing": true,
+   "audio_paused": false,
+   "readyState": 4
+  }
+ },
+ "bgm.volume_reasonable": {
+  "ok": true,
+  "detail": {
+   "paused": false,
+   "vol": 0.32
+  }
+ },
+ "bgm.chip_present": {
+  "ok": true,
+  "detail": [
+   708.671875,
+   265.09375,
+   94.5,
+   30
+  ]
+ },
+ "bgm.chip_toggles": {
+  "ok": true,
+  "detail": {
+   "after1": false,
+   "after2": true,
+   "labels": [
+    "MUSIC: OFF"
+   ]
+  }
+ },
+ "bgm.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "custom": {
+  "interval_opts": [
+   "OFF",
+   "5",
+   "8",
+   "10",
+   "12"
+  ],
+  "bomb_opts": [
+   "OFF",
+   "1",
+   "2"
+  ],
+  "groups": [
+   "1-block1/1",
+   "2-block2/2",
+   "3-block3/3",
+   "4-block8/8",
+   "4-block+8/8",
+   "5-straight2/2",
+   "5-shape5/5",
+   "5-shape+7/7",
+   "6-block2/2",
+   "6-block+OFF",
+   "9-block 3×3OFF"
+  ]
+ },
+ "custom.interval_options_5": {
+  "ok": true,
+  "detail": [
+   "OFF",
+   "5",
+   "8",
+   "10",
+   "12"
+  ]
+ },
+ "custom.groups_11": {
+  "ok": true,
+  "detail": 11
+ },
+ "custom.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "migration_v3": "{\"bestScores\":{\"casual\":111,\"normal\":222,\"expert\":333,\"custom\":444},\"muted\":true,\"bgm\":true,\"lang\":\"en\"}",
+ "storage.v3_migration": {
+  "ok": true,
+  "detail": {
+   "bestScores": {
+    "casual": 111,
+    "normal": 222,
+    "expert": 333,
+    "custom": 444
+   },
+   "muted": true,
+   "bgm": true,
+   "lang": "en"
+  }
+ },
+ "storage.best_labels_migrated": {
+  "ok": true,
+  "detail": [
+   "BEST 111",
+   "BEST 222",
+   "BEST 333",
+   "BEST 444"
+  ]
+ },
+ "lang_param": {
+  "jp": {
+   "lang": "ja",
+   "start": "ゲーム開始"
+  },
+  "ls": null
+ },
+ "i18n.lang_param_applies": {
+  "ok": true,
+  "detail": {
+   "lang": "ja",
+   "start": "ゲーム開始"
+  }
+ },
+ "i18n.lang_param_not_persisted": {
+  "ok": true,
+  "detail": {
+   "stored": null
+  }
+ },
+ "game_ja": {
+  "diff": "casual",
+  "hud": "カジュアル",
+  "turn": "ターン 0",
+  "snapDiff": "casual",
+  "interval": 8,
+  "hint": "←→／Q E ピース · ENTER 選択 · P 一時停止 · M 消音 · R 視点リセット"
+ },
+ "game.lang_ja_strings": {
+  "ok": true,
+  "detail": {
+   "diff": "casual",
+   "hud": "カジュアル",
+   "turn": "ターン 0",
+   "snapDiff": "casual",
+   "interval": 8,
+   "hint": "←→／Q E ピース · ENTER 選択 · P 一時停止 · M 消音 · R 視点リセット"
+  }
+ },
+ "game_zh-Hans": {
+  "diff": "casual",
+  "hud": "休闲",
+  "turn": "回合 0",
+  "snapDiff": "casual",
+  "interval": 8,
+  "hint": "←→／Q E 选棋子 · ENTER 拿起 · P 暂停 · M 静音 · R 重设视角"
+ },
+ "game.lang_zh-Hans_strings": {
+  "ok": true,
+  "detail": {
+   "diff": "casual",
+   "hud": "休闲",
+   "turn": "回合 0",
+   "snapDiff": "casual",
+   "interval": 8,
+   "hint": "←→／Q E 选棋子 · ENTER 拿起 · P 暂停 · M 静音 · R 重设视角"
+  }
+ },
+ "game_zh-Hant": {
+  "diff": "casual",
+  "hud": "休閒",
+  "turn": "回合 0",
+  "snapDiff": "casual",
+  "interval": 8,
+  "hint": "←→／Q E 選棋子 · ENTER 拿起 · P 暫停 · M 靜音 · R 重設視角"
+ },
+ "game.lang_zh-Hant_strings": {
+  "ok": true,
+  "detail": {
+   "diff": "casual",
+   "hud": "休閒",
+   "turn": "回合 0",
+   "snapDiff": "casual",
+   "interval": 8,
+   "hint": "←→／Q E 選棋子 · ENTER 拿起 · P 暫停 · M 靜音 · R 重設視角"
+  }
+ },
+ "game_en": {
+  "diff": "casual",
+  "hud": "CASUAL",
+  "turn": "TURN 0",
+  "snapDiff": "casual",
+  "interval": 8,
+  "hint": "←→ / Q E pick · ENTER take · P pause · M mute · R reset view"
+ },
+ "game.lang_en_strings": {
+  "ok": true,
+  "detail": {
+   "diff": "casual",
+   "hud": "CASUAL",
+   "turn": "TURN 0",
+   "snapDiff": "casual",
+   "interval": 8,
+   "hint": "←→ / Q E pick · ENTER take · P pause · M mute · R reset view"
+  }
+ },
+ "game.landscape_fit": {
+  "ok": true,
+  "detail": [
+   [
+    112.1,
+    111.1,
+    867.2,
+    682
+   ],
+   [
+    985.1,
+    159.6,
+    321.6,
+    612.6
+   ]
+  ]
+ },
+ "game.high_calls": {
+  "ok": true,
+  "detail": {
+   "calls": 18,
+   "triangles": 9778,
+   "geometries": 36,
+   "textures": 10
+  }
+ },
+ "game.no_placeholders": {
+  "ok": true,
+  "detail": "CASUAL\nSCORE\n0\nTURN 0\n8\nSOUND: ON\nPAUSE\n1 · PICK\n2 · MOVE\n3 · PLACE\n←→ / Q E pick · ENTER take · P pause · M mute · R re"
+ },
+ "portrait.title_no_hscroll_ja": {
+  "ok": true,
+  "detail": {
+   "sw": 390,
+   "cw": 390,
+   "sh": 844,
+   "ch": 844
+  }
+ },
+ "portrait.guide_opens_no_hscroll_ja": {
+  "ok": true,
+  "detail": {
+   "scr": "guide",
+   "sw": 390,
+   "cw": 390
+  }
+ },
+ "portrait.title_no_hscroll_zh-Hans": {
+  "ok": true,
+  "detail": {
+   "sw": 390,
+   "cw": 390,
+   "sh": 844,
+   "ch": 844
+  }
+ },
+ "portrait.guide_opens_no_hscroll_zh-Hans": {
+  "ok": true,
+  "detail": {
+   "scr": "guide",
+   "sw": 390,
+   "cw": 390
+  }
+ },
+ "portrait.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "lowperf.flags": {
+  "ok": true,
+  "detail": {
+   "pr": 0.75,
+   "sh": false,
+   "calls": 17
+  }
+ },
+ "lowperf.flames_still_fire": {
+  "ok": true,
+  "detail": {
+   "flameSprites": 21,
+   "embers": 0,
+   "fireballs": 2
+  }
+ },
+ "lowperf.bgm_enabled": {
+  "ok": true,
+  "detail": {
+   "enabled": true,
+   "playing": false,
+   "volume": 0.32,
+   "currentTime": 0,
+   "duration": 58,
+   "muted": false
+  }
+ },
+ "lowperf.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "auto": {
+  "turns": 49,
+  "score": 372,
+  "maxChain": 3,
+  "waves": 17,
+  "cellsCleared": 136,
+  "bombsUsed": 51,
+  "state": "game_over",
+  "difficulty": "normal",
+  "seed": 1
+ },
+ "auto.finished": {
+  "ok": true,
+  "detail": {
+   "turns": 49,
+   "score": 372,
+   "maxChain": 3,
+   "waves": 17,
+   "cellsCleared": 136,
+   "bombsUsed": 51,
+   "state": "game_over",
+   "difficulty": "normal",
+   "seed": 1
+  }
+ },
+ "auto.console": {
+  "ok": true,
+  "detail": [
+   "[auto] end turns=49 score=372 maxChain=3 waves=17"
+  ]
+ },
+ "auto.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "memory.stable": {
+  "ok": true,
+  "detail": {
+   "before": [
+    36,
+    10
+   ],
+   "after": [
+    36,
+    10
+   ],
+   "auto": {
+    "turns": 600,
+    "score": 5625,
+    "maxChain": 8,
+    "waves": 355,
+    "cellsCleared": 2318,
+    "bombsUsed": 1060,
+    "state": "idle",
+    "difficulty": "casual",
+    "seed": 3
+   }
+  }
+ },
+ "memory.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "parity": {
+  "traces": 7,
+  "actions": 463,
+  "mismatches": [],
+  "visual_mismatches": [],
+  "big_states": 46
+ },
+ "parity.core_v12": {
+  "ok": true,
+  "detail": {
+   "actions": 463,
+   "first": []
+  }
+ },
+ "visual.bigbomb_matches_grid": {
+  "ok": true,
+  "detail": {
+   "mismatch": 0,
+   "first": [],
+   "big_states": 46
+  }
+ },
+ "parity.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "drag_hook_fresh": {
+  "active": false,
+  "idx": -1,
+  "liftCells": 2,
+  "liftPx": 60.2,
+  "floatVisible": false,
+  "cursor": [
+   5,
+   5
+  ],
+  "valid": false
+ },
+ "touch.drag_hook": {
+  "ok": true,
+  "detail": {
+   "active": false,
+   "idx": -1,
+   "liftCells": 2,
+   "liftPx": 60.2,
+   "floatVisible": false,
+   "cursor": [
+    5,
+    5
+   ],
+   "valid": false
+  }
+ },
+ "touch.lift_values": {
+  "ok": true,
+  "detail": {
+   "liftCells": 2,
+   "liftPx": 60.2,
+   "cellPx": 30.089999999999996
+  }
+ },
+ "touch.tap_pick_sets_dragging_float": {
+  "ok": true,
+  "detail": {
+   "s": "dragging",
+   "i": 0,
+   "f": true
+  }
+ },
+ "touch.tap_cell_places": {
+  "ok": true,
+  "detail": {
+   "s": "idle",
+   "turns": 1,
+   "f": false
+  }
+ },
+ "drag_mid_portrait": {
+  "d": {
+   "active": true,
+   "idx": 0,
+   "liftCells": 2,
+   "liftPx": 60.2,
+   "floatVisible": true,
+   "cursor": [
+    3,
+    4
+   ],
+   "valid": true
+  },
+  "pos": [
+   3,
+   4
+  ],
+  "state": "dragging",
+  "valid": true
+ },
+ "touch.drag_lift_two_cells_above_finger": {
+  "ok": true,
+  "detail": {
+   "cursor_row": 3,
+   "row_under_finger": 5.0,
+   "liftCells": 2
+  }
+ },
+ "touch.drag_release_valid_places": {
+  "ok": true,
+  "detail": {
+   "turns": 1,
+   "state": "idle",
+   "f": false
+  }
+ },
+ "invalid_release": {
+  "pre": {
+   "s": "dragging",
+   "i": 0
+  },
+  "post": {
+   "s": "dragging",
+   "i": 0,
+   "turns": 0,
+   "f": true
+  }
+ },
+ "touch.invalid_release_keeps_drag": {
+  "ok": true,
+  "detail": {
+   "pre": {
+    "s": "dragging",
+    "i": 0
+   },
+   "post": {
+    "s": "dragging",
+    "i": 0,
+    "turns": 0,
+    "f": true
+   }
+  }
+ },
+ "touch.after_invalid_release_can_still_place": {
+  "ok": true,
+  "detail": {
+   "turns": 1,
+   "state": "idle"
+  }
+ },
+ "filler": {
+  "turns": 19,
+  "state": "idle",
+  "occupied": 74,
+  "centre": 1
+ },
+ "tap_occupied": {
+  "before": {
+   "s": "dragging",
+   "i": 0
+  },
+  "after": {
+   "s": "dragging",
+   "i": 0,
+   "valid": false,
+   "pos": [
+    5,
+    5
+   ]
+  },
+  "centre_cell": 1
+ },
+ "touch.tap_occupied_keeps_drag": {
+  "ok": true,
+  "detail": {
+   "before": {
+    "s": "dragging",
+    "i": 0
+   },
+   "after": {
+    "s": "dragging",
+    "i": 0,
+    "valid": false,
+    "pos": [
+     5,
+     5
+    ]
+   },
+   "centre": 1
+  }
+ },
+ "touch.cancel_button_present": {
+  "ok": true,
+  "detail": [
+   242.0390625,
+   814,
+   97.390625,
+   44
+  ]
+ },
+ "touch.cancel_button_cancels": {
+  "ok": true,
+  "detail": "idle"
+ },
+ "touch.retap_same_slot_puts_back": {
+  "ok": true,
+  "detail": {
+   "after1": "dragging",
+   "after2": "idle"
+  }
+ },
+ "touch_targets": {
+  "slots": [
+   [
+    102.7,
+    91.2
+   ],
+   [
+    100.7,
+    91.2
+   ],
+   [
+    102.7,
+    91.2
+   ]
+  ],
+  "btns": {
+   "btn-place": [
+    86,
+    44
+   ],
+   "btn-cancel": [
+    87,
+    44
+   ],
+   "hud-pause": [
+    65,
+    44
+   ],
+   "hud-sound": [
+    98,
+    44
+   ]
+  }
+ },
+ "touch.targets_ge44": {
+  "ok": true,
+  "detail": {
+   "minSlot": 91.2,
+   "minBtn": 44,
+   "btns": {
+    "btn-place": [
+     86,
+     44
+    ],
+    "btn-cancel": [
+     87,
+     44
+    ],
+    "hud-pause": [
+     65,
+     44
+    ],
+    "hud-sound": [
+     98,
+     44
+    ]
+   }
+  }
+ },
+ "touch.tray_hit_padding": {
+  "ok": true,
+  "detail": {
+   "tap_y": 617.1,
+   "res": {
+    "s": "dragging",
+    "i": 1
+   }
+  }
+ },
+ "touch.board_touch_in_top_rows": {
+  "ok": true,
+  "detail": {
+   "pos": [
+    0,
+    5
+   ],
+   "s": "idle"
+  }
+ },
+ "touch.no_errors_portrait": {
+  "ok": true,
+  "detail": []
+ },
+ "drag_mid_landscape": {
+  "liftCells": 2,
+  "liftPx": 135.8,
+  "floatVisible": true,
+  "cursor": [
+   3,
+   3
+  ],
+  "valid": true,
+  "state": "dragging"
+ },
+ "touch.landscape_lift": {
+  "ok": true,
+  "detail": {
+   "liftCells": 2,
+   "liftPx": 135.8,
+   "floatVisible": true,
+   "cursor": [
+    3,
+    3
+   ],
+   "valid": true,
+   "state": "dragging"
+  }
+ },
+ "touch.landscape_release_places": {
+  "ok": true,
+  "detail": {
+   "turns": 1,
+   "state": "idle"
+  }
+ },
+ "touch.no_errors_landscape": {
+  "ok": true,
+  "detail": []
+ },
+ "mouse.invalid_release_keeps_drag": {
+  "ok": true,
+  "detail": {
+   "s": "dragging",
+   "i": 0,
+   "turns": 0
+  }
+ },
+ "keyboard.esc_cancels_drag": {
+  "ok": true,
+  "detail": "idle"
+ },
+ "mouse.valid_release_places": {
+  "ok": true,
+  "detail": {
+   "s": "idle",
+   "turns": 1
+  }
+ },
+ "mouse.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "selftest.v13_items_present": {
+  "ok": true,
+  "detail": [
+   "v13_touch_lift",
+   "v13_invalid_release_keeps_drag",
+   "v13_tap_invalid_keeps_drag",
+   "v13_cancel_only_explicit",
+   "v13_float_piece_visible",
+   "v13_touch_targets",
+   "v13_mouse_invalid_keeps_drag",
+   "v13_strings_111"
+  ]
+ }
+}

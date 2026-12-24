@@ -397,14 +397,23 @@ button:focus-visible {
   gap: 8px;
 }
 .act-btn {
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 10px;
-  font-size: 13px;
+  min-height: 44px;
+  min-width: 68px;
+  padding: 0 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   border: 1.5px solid rgba(255, 107, 53, 0.55);
   background: rgba(26, 26, 64, 0.9);
   color: var(--fg);
+}
+#hud-sound,
+#hud-pause {
+  min-height: 44px;
+  min-width: 44px;
+  height: auto;
+  padding: 0 14px;
+  border-radius: 22px;
 }
 .act-btn.primary {
   background: rgba(42, 34, 86, 0.95);
@@ -442,6 +451,13 @@ body.portrait .chip {
   height: 28px;
   padding: 0 8px;
   font-size: 11px;
+}
+body.portrait #hud-sound,
+body.portrait #hud-pause {
+  min-height: 44px;
+  min-width: 44px;
+  height: auto;
+  padding: 0 11px;
 }
 body.portrait .hud-bottom {
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
@@ -2332,7 +2348,7 @@ body.portrait .guide-sec {
   // 2. I18N + STORAGE v3 (with v2 migration) + WEBAUDIO SYNTH
   // ═══════════════════════════════════════════════════════════════════════
   var SUPPORTED_LANGS = ['zh-Hant', 'zh-Hans', 'en', 'ja'];
-  var I18N = {"zh-Hant":{"lang.label":"語言","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"音效：開","sound.off":"音效：關","bgm.on":"音樂：開","bgm.off":"音樂：關","perf.high":"效能：高","perf.low":"效能：低","diff.casual":"休閒","diff.normal":"普通","diff.expert":"專家","diff.custom":"自訂","diff.casual.desc":"每塊 1–2 粒炸彈 · 第 21 手起加入 5 格形狀","diff.normal.desc":"每塊 0–1 粒炸彈 · 四成棋子來自炸彈池","diff.expert.desc":"41 種形狀加權出現 · 每塊 0–1 粒炸彈","diff.custom.desc":"自選形狀、炸彈數與全炸彈間隔","start":"開始遊戲","guide.btn":"玩法說明","how1.tag":"① 選棋子","how1.text":"點選托盤上的棋子","how2.tag":"② 移動","how2.text":"拖移或點選棋格","how3.tag":"③ 放下","how3.text":"填滿整行或整列即引爆","title.hint.touch":"點選難度並按「開始遊戲」","title.hint.pad":"十字鍵選擇 · A 開始","title.hint.key":"↑↓ 選擇難度 · ENTER 開始 · M 靜音","best":"最佳 {score}","newBest":"新紀錄！","custom.title":"自訂模式","custom.piecesLabel":"棋子選擇","custom.piecesHint":"點選分組可開關整組，下方可逐個調整形狀","custom.bombsLabel":"每塊炸彈數","custom.intervalLabel":"全炸彈棋子間隔（回合）","custom.groupAll":"{group}：全選／清除","custom.start":"開始","custom.back":"返回","opt.off":"關閉","group.1":"1 格","group.2":"2 格","group.3":"3 格","group.4":"4 格","group.5":"4 格＋","group.6":"5 格直線","group.7":"5 格形狀","group.8":"5 格形狀＋","group.9":"6 格","group.10":"6 格＋","group.11":"9 格 3×3","hud.score":"分數","hud.turn":"回合 {n}","hud.bombTitle":"全炸彈棋子計數環","hud.bombReady":"就緒","hud.bombOff":"關閉","btn.place":"放置","btn.skip":"加速","btn.cancel":"取消","btn.pause":"暫停","hint.exploding.touch":"<strong>點一下加速<\/strong> · 連鎖爆破進行中","hint.exploding.pad":"<strong>A 加速<\/strong> · 連鎖自動結算中","hint.exploding.key":"<strong>ENTER／空白鍵加速<\/strong> · 連鎖自動結算中","hint.dragging.touch":"點選合法棋格或拖移放下 · 填滿一行或一列便會引爆","hint.dragging.pad":"方向鍵移動 · A 放置 · B 取消","hint.dragging.key":"方向鍵／WASD 移動 · ENTER 放置 · ESC 取消 · 右鍵微調視角","hint.idle.touch":"選棋子 → 點棋盤放下 · 填滿一行或一列便會引爆","hint.idle.pad":"←→ 切換棋子 · A 選擇 · START 暫停 · Y 靜音","hint.idle.key":"←→／Q E 選棋子 · ENTER 拿起 · P 暫停 · M 靜音 · R 重設視角","chain.x":"連鎖 ×{n}","chain.wave":"第 {i}／{n} 波 · {blast}","chain.bigBomb":"大炸彈！","chain.bigBombSub":"7×7 大爆炸","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"已暫停","modal.score":"分數 {score}","modal.pausedSub":"第 {turn} 回合 · 已清 {cleared} 格","btn.resume":"繼續","btn.restart":"重新開始","btn.title":"主畫面","btn.playAgain":"再玩一次","confirm.restart":"確定要放棄目前進度並重新開始？","confirm.title":"確定要結束本局並返回主畫面？","confirm.cancel":"取消","confirm.ok":"確定","modal.gameOver":"遊戲結束","modal.gameOverSub":"已無空間放置剩餘棋子 · 棋子 {pieces} · 炸彈 {bombs} · 連鎖 {chain} · 清除 {cleared}","toast.lowPerf":"已開啟低效能模式","toast.close":"關閉","guide.title":"玩法說明","guide.close":"關閉","guide.s1t":"基本規則","guide.s1b":"棋盤為 10×10。每回合從托盤三塊中揀一塊放到棋盤；方塊不會下落，亦不可旋轉。填滿一整行或一整列即會引爆。","guide.s2t":"三步操作","guide.s2b":"① 選棋子：點選托盤上的棋子。② 移動：拖移或點選棋格，綠色代表可以放置。③ 放下：放手或確認即完成放置。","guide.s3t":"爆風範圍","guide.s3b":"一次完成的「行數＋列數」決定爆風大小：1 → 十字（5 格）；2 → 十字＋（9 格）；3 → 5×5；4 → 7×7；5 或以上 → 9×9。","guide.s4t":"炸彈與連鎖","guide.s4b":"只有位於爆風格上的炸彈才會引爆。引爆波及另一粒炸彈會形成連鎖（CHAIN）；每一波清格的得分都比上一波高。","guide.s5t":"大炸彈","guide.s5b":"四粒炸彈拼成 2×2 會即時合成一個大炸彈；大炸彈引爆的範圍固定為 7×7，威力最大。","guide.s6t":"全炸彈棋子","guide.s6b":"每隔 8 回合（看右上角的計數環），托盤會出現一塊全部由炸彈組成的棋子。","guide.s7t":"計分","guide.s7b":"每個被清格的得分 = 1 ×（1＋連鎖波數）＋ 本次完成的行列總數。一次清多行多列，分數會大幅提高。","guide.s8t":"難度","guide.s8b":"休閒：每塊 1–2 粒炸彈，第 21 手起加入 5 格形狀。普通：每塊 0–1 粒炸彈，四成棋子來自炸彈池。專家：41 種形狀加權出現。自訂：自選形狀、炸彈數與全炸彈間隔。","guide.s9t":"操作","guide.s9b":"鍵盤：←→／Q E 選棋子，方向鍵／WASD 移動，ENTER 放置，ESC 取消，P 暫停，M 靜音，B 音樂，R 重設視角。觸控：先點棋子，再點棋格，或直接拖放。手掣：十字鍵移動，A 放置，B 取消，START 暫停，Y 靜音。"},"zh-Hans":{"lang.label":"语言","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"音效：开","sound.off":"音效：关","bgm.on":"音乐：开","bgm.off":"音乐：关","perf.high":"性能：高","perf.low":"性能：低","diff.casual":"休闲","diff.normal":"普通","diff.expert":"专家","diff.custom":"自订","diff.casual.desc":"每块 1–2 粒炸弹 · 第 21 手起加入 5 格形状","diff.normal.desc":"每块 0–1 粒炸弹 · 四成棋子来自炸弹池","diff.expert.desc":"41 种形状加权出现 · 每块 0–1 粒炸弹","diff.custom.desc":"自选形状、炸弹数与全炸弹间隔","start":"开始游戏","guide.btn":"玩法说明","how1.tag":"① 选棋子","how1.text":"点选托盘上的棋子","how2.tag":"② 移动","how2.text":"拖移或点选棋格","how3.tag":"③ 放下","how3.text":"填满整行或整列即引爆","title.hint.touch":"点选难度并点「开始游戏」","title.hint.pad":"十字键选择 · A 开始","title.hint.key":"↑↓ 选择难度 · ENTER 开始 · M 静音","best":"最佳 {score}","newBest":"新纪录！","custom.title":"自订模式","custom.piecesLabel":"棋子选择","custom.piecesHint":"点选分组可开关整组，下方可逐个调整形状","custom.bombsLabel":"每块炸弹数","custom.intervalLabel":"全炸弹棋子间隔（回合）","custom.groupAll":"{group}：全选／清除","custom.start":"开始","custom.back":"返回","opt.off":"关闭","group.1":"1 格","group.2":"2 格","group.3":"3 格","group.4":"4 格","group.5":"4 格＋","group.6":"5 格直线","group.7":"5 格形状","group.8":"5 格形状＋","group.9":"6 格","group.10":"6 格＋","group.11":"9 格 3×3","hud.score":"分数","hud.turn":"回合 {n}","hud.bombTitle":"全炸弹棋子计数环","hud.bombReady":"就绪","hud.bombOff":"关闭","btn.place":"放置","btn.skip":"加速","btn.cancel":"取消","btn.pause":"暂停","hint.exploding.touch":"<strong>点一下加速<\/strong> · 连锁爆破进行中","hint.exploding.pad":"<strong>A 加速<\/strong> · 连锁自动结算中","hint.exploding.key":"<strong>ENTER／空格键加速<\/strong> · 连锁自动结算中","hint.dragging.touch":"点选合法棋格或拖移放下 · 填满一行或一列便会引爆","hint.dragging.pad":"方向键移动 · A 放置 · B 取消","hint.dragging.key":"方向键／WASD 移动 · ENTER 放置 · ESC 取消 · 右键微调视角","hint.idle.touch":"选棋子 → 点棋盘放下 · 填满一行或一列便会引爆","hint.idle.pad":"←→ 切换棋子 · A 选择 · START 暂停 · Y 静音","hint.idle.key":"←→／Q E 选棋子 · ENTER 拿起 · P 暂停 · M 静音 · R 重设视角","chain.x":"连锁 ×{n}","chain.wave":"第 {i}／{n} 波 · {blast}","chain.bigBomb":"大炸弹！","chain.bigBombSub":"7×7 大爆炸","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"已暂停","modal.score":"分数 {score}","modal.pausedSub":"第 {turn} 回合 · 已清 {cleared} 格","btn.resume":"继续","btn.restart":"重新开始","btn.title":"主画面","btn.playAgain":"再玩一次","confirm.restart":"确定要放弃目前进度并重新开始？","confirm.title":"确定要结束本局并返回主画面？","confirm.cancel":"取消","confirm.ok":"确定","modal.gameOver":"游戏结束","modal.gameOverSub":"已无空间放置剩余棋子 · 棋子 {pieces} · 炸弹 {bombs} · 连锁 {chain} · 清除 {cleared}","toast.lowPerf":"已开启低性能模式","toast.close":"关闭","guide.title":"玩法说明","guide.close":"关闭","guide.s1t":"基本规则","guide.s1b":"棋盘为 10×10。每回合从托盘三块中选一块放到棋盘；方块不会下落，也不可旋转。填满一整行或一整列即会引爆。","guide.s2t":"三步操作","guide.s2b":"① 选棋子：点选托盘上的棋子。② 移动：拖移或点选棋格，绿色代表可以放置。③ 放下：放手或确认即完成放置。","guide.s3t":"爆风范围","guide.s3b":"一次完成的「行数＋列数」决定爆风大小：1 → 十字（5 格）；2 → 十字＋（9 格）；3 → 5×5；4 → 7×7；5 或以上 → 9×9。","guide.s4t":"炸弹与连锁","guide.s4b":"只有位于爆风格上的炸弹才会引爆。引爆波及另一粒炸弹会形成连锁（CHAIN）；每一波清格的得分都比上一波高。","guide.s5t":"大炸弹","guide.s5b":"四粒炸弹拼成 2×2 会即时合成一个大炸弹；大炸弹引爆的范围固定为 7×7，威力最大。","guide.s6t":"全炸弹棋子","guide.s6b":"每隔 8 回合（看右上角的计数环），托盘会出现一块全部由炸弹组成的棋子。","guide.s7t":"计分","guide.s7b":"每个被清格的得分 = 1 ×（1＋连锁波数）＋ 本次完成的行列总数。一次清多行多列，分数会大幅提高。","guide.s8t":"难度","guide.s8b":"休闲：每块 1–2 粒炸弹，第 21 手起加入 5 格形状。普通：每块 0–1 粒炸弹，四成棋子来自炸弹池。专家：41 种形状加权出现。自订：自选形状、炸弹数与全炸弹间隔。","guide.s9t":"操作","guide.s9b":"键盘：←→／Q E 选棋子，方向键／WASD 移动，ENTER 放置，ESC 取消，P 暂停，M 静音，B 音乐，R 重设视角。触控：先点棋子，再点棋格，或直接拖放。手柄：十字键移动，A 放置，B 取消，START 暂停，Y 静音。"},"en":{"lang.label":"Language","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"SOUND: ON","sound.off":"SOUND: OFF","bgm.on":"MUSIC: ON","bgm.off":"MUSIC: OFF","perf.high":"QUALITY: HIGH","perf.low":"QUALITY: LOW","diff.casual":"CASUAL","diff.normal":"NORMAL","diff.expert":"EXPERT","diff.custom":"CUSTOM","diff.casual.desc":"1–2 bombs per piece · 5-block shapes from turn 21","diff.normal.desc":"0–1 bombs per piece · 40% from the bomb pool","diff.expert.desc":"41 weighted shapes · 0–1 bombs per piece","diff.custom.desc":"Choose shapes, bombs and the all-bomb interval","start":"START GAME","guide.btn":"HOW TO PLAY","how1.tag":"1 · PICK","how1.text":"Tap a piece in the tray","how2.tag":"2 · MOVE","how2.text":"Drag it or tap a cell","how3.tag":"3 · PLACE","how3.text":"Complete a row or column to blast","title.hint.touch":"Tap a difficulty, then START GAME","title.hint.pad":"D-PAD to choose · A to start","title.hint.key":"↑↓ choose difficulty · ENTER start · M mute","best":"BEST {score}","newBest":"NEW BEST!","custom.title":"CUSTOM MODE","custom.piecesLabel":"PIECE SELECTION","custom.piecesHint":"Tap a group to toggle it; adjust individual shapes below","custom.bombsLabel":"BOMBS PER PIECE","custom.intervalLabel":"ALL-BOMB INTERVAL (TURNS)","custom.groupAll":"{group}: select all / clear","custom.start":"START","custom.back":"BACK","opt.off":"OFF","group.1":"1-block","group.2":"2-block","group.3":"3-block","group.4":"4-block","group.5":"4-block+","group.6":"5-straight","group.7":"5-shape","group.8":"5-shape+","group.9":"6-block","group.10":"6-block+","group.11":"9-block 3×3","hud.score":"SCORE","hud.turn":"TURN {n}","hud.bombTitle":"All-bomb piece counter","hud.bombReady":"READY","hud.bombOff":"OFF","btn.place":"PLACE","btn.skip":"SKIP","btn.cancel":"CANCEL","btn.pause":"PAUSE","hint.exploding.touch":"<strong>Tap to speed up<\/strong> · chain resolving","hint.exploding.pad":"<strong>A to speed up<\/strong> · chain resolving","hint.exploding.key":"<strong>ENTER / SPACE to speed up<\/strong> · chain resolving","hint.dragging.touch":"Tap a valid cell or drag to drop · complete a line to blast","hint.dragging.pad":"D-PAD move · A place · B cancel","hint.dragging.key":"ARROWS / WASD move · ENTER place · ESC cancel · right-drag to tilt view","hint.idle.touch":"Pick a piece, then tap the board · complete a line to blast","hint.idle.pad":"←→ switch piece · A select · START pause · Y mute","hint.idle.key":"←→ / Q E pick · ENTER take · P pause · M mute · R reset view","chain.x":"CHAIN ×{n}","chain.wave":"WAVE {i}/{n} · {blast}","chain.bigBomb":"BIG BOMB!","chain.bigBombSub":"7×7 MEGA BLAST","blast.cross":"Cross","blast.crossPlus":"Cross+","modal.paused":"PAUSED","modal.score":"SCORE {score}","modal.pausedSub":"TURN {turn} · CLEARED {cleared}","btn.resume":"Resume","btn.restart":"Restart","btn.title":"Title","btn.playAgain":"Play Again","confirm.restart":"Discard the current game and restart?","confirm.title":"End this game and return to the title screen?","confirm.cancel":"Cancel","confirm.ok":"Confirm","modal.gameOver":"GAME OVER","modal.gameOverSub":"No space left for the remaining pieces · Pieces {pieces} · Bombs {bombs} · Chain {chain} · Cleared {cleared}","toast.lowPerf":"Low-performance mode enabled","toast.close":"Dismiss","guide.title":"HOW TO PLAY","guide.close":"Close","guide.s1t":"The basics","guide.s1b":"A 10×10 board. Each turn, place one of the three pieces from the tray. Pieces do not fall and cannot be rotated. Fill an entire row or column to trigger a blast.","guide.s2t":"Three steps","guide.s2b":"1 Pick: tap a piece in the tray. 2 Move: drag it or tap a cell — green means it fits. 3 Place: release or confirm.","guide.s3t":"Blast size","guide.s3b":"The number of rows plus columns completed at once sets the blast: 1 → Cross (5 cells); 2 → Cross+ (9); 3 → 5×5; 4 → 7×7; 5 or more → 9×9.","guide.s4t":"Bombs and chains","guide.s4b":"Only bombs inside the blast area detonate. A detonation that reaches another bomb triggers a chain (CHAIN); each further wave scores more per cell.","guide.s5t":"Big bomb","guide.s5b":"Four bombs forming a 2×2 square merge instantly into one big bomb. A big bomb always blasts a 7×7 area — the strongest blast in the game.","guide.s6t":"All-bomb piece","guide.s6b":"Every 8 turns (see the counter ring at the top right) the tray offers a piece made entirely of bombs.","guide.s7t":"Scoring","guide.s7b":"Each cleared cell scores 1 × (1 + chain wave) + the number of rows and columns completed this turn. Clearing several lines at once multiplies your score.","guide.s8t":"Difficulties","guide.s8b":"Casual: 1–2 bombs per piece; 5-block shapes join from turn 21. Normal: 0–1 bombs per piece; 40% of pieces come from the bomb pool. Expert: 41 shapes with weights. Custom: choose shapes, bombs and the all-bomb interval.","guide.s9t":"Controls","guide.s9b":"Keyboard: ←→ / Q E pick, arrows / WASD move, ENTER place, ESC cancel, P pause, M mute, B music, R reset view. Touch: tap a piece, then tap a cell, or drag and drop. Gamepad: D-pad move, A place, B cancel, START pause, Y mute."},"ja":{"lang.label":"言語","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"効果音：オン","sound.off":"効果音：オフ","bgm.on":"音楽：オン","bgm.off":"音楽：オフ","perf.high":"画質：高","perf.low":"画質：低","diff.casual":"カジュアル","diff.normal":"ノーマル","diff.expert":"エキスパート","diff.custom":"カスタム","diff.casual.desc":"1 ピース 1–2 爆弾 · 21 手目から 5 ブロック追加","diff.normal.desc":"1 ピース 0–1 爆弾 · 40% は爆弾プール","diff.expert.desc":"41 種の図形を加重 · 1 ピース 0–1 爆弾","diff.custom.desc":"図形・爆弾数・全爆弾間隔を自由設定","start":"ゲーム開始","guide.btn":"遊び方","how1.tag":"① 選択","how1.text":"トレイのピースを選ぶ","how2.tag":"② 移動","how2.text":"ドラッグまたはマスを選ぶ","how3.tag":"③ 設置","how3.text":"一行または一列を埋めると爆発","title.hint.touch":"難易度を選び「ゲーム開始」を押してください","title.hint.pad":"十字キーで選択 · A で開始","title.hint.key":"↑↓ 難易度選択 · ENTER で開始 · M で消音","best":"ベスト {score}","newBest":"新記録！","custom.title":"カスタムモード","custom.piecesLabel":"ピース選択","custom.piecesHint":"グループを押すと一括切替、下で個別に調整できます","custom.bombsLabel":"1 ピースあたりの爆弾数","custom.intervalLabel":"全爆弾ピースの間隔（ターン）","custom.groupAll":"{group}：全選択／解除","custom.start":"開始","custom.back":"戻る","opt.off":"オフ","group.1":"1 ブロック","group.2":"2 ブロック","group.3":"3 ブロック","group.4":"4 ブロック","group.5":"4 ブロック＋","group.6":"5 直線","group.7":"5 図形","group.8":"5 図形＋","group.9":"6 ブロック","group.10":"6 ブロック＋","group.11":"9 ブロック 3×3","hud.score":"スコア","hud.turn":"ターン {n}","hud.bombTitle":"全爆弾ピースのカウンター","hud.bombReady":"準備完了","hud.bombOff":"オフ","btn.place":"設置","btn.skip":"早送り","btn.cancel":"キャンセル","btn.pause":"一時停止","hint.exploding.touch":"<strong>タップで早送り<\/strong> · 連鎖処理中","hint.exploding.pad":"<strong>A で早送り<\/strong> · 連鎖処理中","hint.exploding.key":"<strong>ENTER／スペースで早送り<\/strong> · 連鎖処理中","hint.dragging.touch":"置けるマスをタップ、またはドラッグで離す · 一行または一列で爆発","hint.dragging.pad":"十字キー移動 · A 設置 · B キャンセル","hint.dragging.key":"方向キー／WASD 移動 · ENTER 設置 · ESC キャンセル · 右ドラッグで視点微調整","hint.idle.touch":"ピースを選んで盤面をタップ · 一行または一列を埋めると爆発","hint.idle.pad":"←→ ピース切替 · A 選択 · START 一時停止 · Y 消音","hint.idle.key":"←→／Q E ピース · ENTER 選択 · P 一時停止 · M 消音 · R 視点リセット","chain.x":"連鎖 ×{n}","chain.wave":"ウェーブ {i}／{n} · {blast}","chain.bigBomb":"大爆弾！","chain.bigBombSub":"7×7 大爆発","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"一時停止中","modal.score":"スコア {score}","modal.pausedSub":"ターン {turn} · 消去 {cleared}","btn.resume":"再開","btn.restart":"最初から","btn.title":"タイトル","btn.playAgain":"もう一度","confirm.restart":"現在の進行を破棄して最初からやり直しますか？","confirm.title":"このゲームを終了してタイトルに戻りますか？","confirm.cancel":"キャンセル","confirm.ok":"決定","modal.gameOver":"ゲームオーバー","modal.gameOverSub":"残りのピースを置ける場所がありません · ピース {pieces} · 爆弾 {bombs} · 連鎖 {chain} · 消去 {cleared}","toast.lowPerf":"低負荷モードを有効にしました","toast.close":"閉じる","guide.title":"遊び方","guide.close":"閉じる","guide.s1t":"基本ルール","guide.s1b":"盤面は 10×10。毎ターン、トレイの 3 つのピースから 1 つを盤面に置きます。ピースは落下せず、回転もできません。一行または一列を埋めると爆発します。","guide.s2t":"3 つの操作","guide.s2b":"① 選択：トレイのピースをタップします。② 移動：ドラッグするかマスを選択します（緑は配置可能）。③ 設置：指を離すか確定すると配置されます。","guide.s3t":"爆風の範囲","guide.s3b":"一度に完成した行と列の合計が爆風の大きさを決めます：1 → 十字（5 マス）；2 → 十字＋（9 マス）；3 → 5×5；4 → 7×7；5 以上 → 9×9。","guide.s4t":"爆弾と連鎖","guide.s4b":"爆風の範囲にある爆弾だけが起爆します。起爆が別の爆弾に届くと連鎖（CHAIN）になり、後のウェーブほど 1 マスの得点が高くなります。","guide.s5t":"大爆弾","guide.s5b":"爆弾 4 つが 2×2 に並ぶと即座に 1 つの大爆弾に合体します。大爆弾の爆風は常に 7×7 で、最も強力です。","guide.s6t":"全爆弾ピース","guide.s6b":"8 ターンごと（右上のカウンターリング参照）に、すべてが爆弾でできたピースがトレイに現れます。","guide.s7t":"得点","guide.s7b":"消去した 1 マスの得点＝1×（1＋連鎖ウェーブ数）＋そのターンに完成した行と列の合計。一度に複数の行・列を消すと得点が大きく伸びます。","guide.s8t":"難易度","guide.s8b":"カジュアル：1 ピース 1–2 爆弾、21 手目から 5 ブロック図形が追加。ノーマル：1 ピース 0–1 爆弾、40% は爆弾プールから。エキスパート：41 種の図形を加重で出現。カスタム：図形・爆弾数・全爆弾間隔を自由に設定。","guide.s9t":"操作方法","guide.s9b":"キーボード：←→／Q E ピース選択、方向キー／WASD 移動、ENTER 設置、ESC キャンセル、P 一時停止、M 消音、B 音楽、R 視点リセット。タッチ：ピースを選んでからマスをタップ、またはドラッグ＆ドロップ。ゲームパッド：十字キー移動、A 設置、B キャンセル、START 一時停止、Y 消音。"}};
+  var I18N = {"zh-Hant":{"lang.label":"語言","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"音效：開","sound.off":"音效：關","bgm.on":"音樂：開","bgm.off":"音樂：關","perf.high":"效能：高","perf.low":"效能：低","diff.casual":"休閒","diff.normal":"普通","diff.expert":"專家","diff.custom":"自訂","diff.casual.desc":"每塊 1–2 粒炸彈 · 第 21 手起加入 5 格形狀","diff.normal.desc":"每塊 0–1 粒炸彈 · 四成棋子來自炸彈池","diff.expert.desc":"41 種形狀加權出現 · 每塊 0–1 粒炸彈","diff.custom.desc":"自選形狀、炸彈數與全炸彈間隔","start":"開始遊戲","guide.btn":"玩法說明","how1.tag":"① 選棋子","how1.text":"點選托盤上的棋子","how2.tag":"② 移動","how2.text":"拖移或點選棋格","how3.tag":"③ 放下","how3.text":"填滿整行或整列即引爆","title.hint.touch":"點選難度並按「開始遊戲」","title.hint.pad":"十字鍵選擇 · A 開始","title.hint.key":"↑↓ 選擇難度 · ENTER 開始 · M 靜音","best":"最佳 {score}","newBest":"新紀錄！","custom.title":"自訂模式","custom.piecesLabel":"棋子選擇","custom.piecesHint":"點選分組可開關整組，下方可逐個調整形狀","custom.bombsLabel":"每塊炸彈數","custom.intervalLabel":"全炸彈棋子間隔（回合）","custom.groupAll":"{group}：全選／清除","custom.start":"開始","custom.back":"返回","opt.off":"關閉","group.1":"1 格","group.2":"2 格","group.3":"3 格","group.4":"4 格","group.5":"4 格＋","group.6":"5 格直線","group.7":"5 格形狀","group.8":"5 格形狀＋","group.9":"6 格","group.10":"6 格＋","group.11":"9 格 3×3","hud.score":"分數","hud.turn":"回合 {n}","hud.bombTitle":"全炸彈棋子計數環","hud.bombReady":"就緒","hud.bombOff":"關閉","btn.place":"放置","btn.skip":"加速","btn.cancel":"取消","btn.pause":"暫停","hint.exploding.touch":"<strong>點一下加速<\/strong> · 連鎖爆破進行中","hint.exploding.pad":"<strong>A 加速<\/strong> · 連鎖自動結算中","hint.exploding.key":"<strong>ENTER／空白鍵加速<\/strong> · 連鎖自動結算中","hint.dragging.touch":"拖曳到目標位置後鬆手；位置不合時棋子會留在手上，可再次拖放 · 填滿一行或一列便會引爆","hint.dragging.pad":"方向鍵移動 · A 放置 · B 取消","hint.dragging.key":"方向鍵／WASD 移動 · ENTER 放置 · ESC 取消 · 右鍵微調視角","hint.idle.touch":"點棋子 → 點棋盤，或直接拖放 · 填滿一行或一列便會引爆","hint.idle.pad":"←→ 切換棋子 · A 選擇 · START 暫停 · Y 靜音","hint.idle.key":"←→／Q E 選棋子 · ENTER 拿起 · P 暫停 · M 靜音 · R 重設視角","chain.x":"連鎖 ×{n}","chain.wave":"第 {i}／{n} 波 · {blast}","chain.bigBomb":"大炸彈！","chain.bigBombSub":"7×7 大爆炸","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"已暫停","modal.score":"分數 {score}","modal.pausedSub":"第 {turn} 回合 · 已清 {cleared} 格","btn.resume":"繼續","btn.restart":"重新開始","btn.title":"主畫面","btn.playAgain":"再玩一次","confirm.restart":"確定要放棄目前進度並重新開始？","confirm.title":"確定要結束本局並返回主畫面？","confirm.cancel":"取消","confirm.ok":"確定","modal.gameOver":"遊戲結束","modal.gameOverSub":"已無空間放置剩餘棋子 · 棋子 {pieces} · 炸彈 {bombs} · 連鎖 {chain} · 清除 {cleared}","toast.lowPerf":"已開啟低效能模式","toast.close":"關閉","guide.title":"玩法說明","guide.close":"關閉","guide.s1t":"基本規則","guide.s1b":"棋盤為 10×10。每回合從托盤三塊中揀一塊放到棋盤；方塊不會下落，亦不可旋轉。填滿一整行或一整列即會引爆。","guide.s2t":"三步操作","guide.s2b":"① 選棋子：點選托盤上的棋子。② 移動：拖移或點選棋格，綠色代表可以放置。③ 放下：放手或確認即完成放置。觸控拖曳時棋子會浮在手指上方；位置不合時棋子會留在手上，不會消失，按 CANCEL 才會取消。","guide.s3t":"爆風範圍","guide.s3b":"一次完成的「行數＋列數」決定爆風大小：1 → 十字（5 格）；2 → 十字＋（9 格）；3 → 5×5；4 → 7×7；5 或以上 → 9×9。","guide.s4t":"炸彈與連鎖","guide.s4b":"只有位於爆風格上的炸彈才會引爆。引爆波及另一粒炸彈會形成連鎖（CHAIN）；每一波清格的得分都比上一波高。","guide.s5t":"大炸彈","guide.s5b":"四粒炸彈拼成 2×2 會即時合成一個大炸彈；大炸彈引爆的範圍固定為 7×7，威力最大。","guide.s6t":"全炸彈棋子","guide.s6b":"每隔 8 回合（看右上角的計數環），托盤會出現一塊全部由炸彈組成的棋子。","guide.s7t":"計分","guide.s7b":"每個被清格的得分 = 1 ×（1＋連鎖波數）＋ 本次完成的行列總數。一次清多行多列，分數會大幅提高。","guide.s8t":"難度","guide.s8b":"休閒：每塊 1–2 粒炸彈，第 21 手起加入 5 格形狀。普通：每塊 0–1 粒炸彈，四成棋子來自炸彈池。專家：41 種形狀加權出現。自訂：自選形狀、炸彈數與全炸彈間隔。","guide.s9t":"操作","guide.s9b":"鍵盤：←→／Q E 選棋子，方向鍵／WASD 移動，ENTER 放置，ESC 取消，P 暫停，M 靜音，B 音樂，R 重設視角。觸控：先點棋子，再點棋格，或直接拖放。手掣：十字鍵移動，A 放置，B 取消，START 暫停，Y 靜音。"},"zh-Hans":{"lang.label":"语言","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"音效：开","sound.off":"音效：关","bgm.on":"音乐：开","bgm.off":"音乐：关","perf.high":"性能：高","perf.low":"性能：低","diff.casual":"休闲","diff.normal":"普通","diff.expert":"专家","diff.custom":"自订","diff.casual.desc":"每块 1–2 粒炸弹 · 第 21 手起加入 5 格形状","diff.normal.desc":"每块 0–1 粒炸弹 · 四成棋子来自炸弹池","diff.expert.desc":"41 种形状加权出现 · 每块 0–1 粒炸弹","diff.custom.desc":"自选形状、炸弹数与全炸弹间隔","start":"开始游戏","guide.btn":"玩法说明","how1.tag":"① 选棋子","how1.text":"点选托盘上的棋子","how2.tag":"② 移动","how2.text":"拖移或点选棋格","how3.tag":"③ 放下","how3.text":"填满整行或整列即引爆","title.hint.touch":"点选难度并点「开始游戏」","title.hint.pad":"十字键选择 · A 开始","title.hint.key":"↑↓ 选择难度 · ENTER 开始 · M 静音","best":"最佳 {score}","newBest":"新纪录！","custom.title":"自订模式","custom.piecesLabel":"棋子选择","custom.piecesHint":"点选分组可开关整组，下方可逐个调整形状","custom.bombsLabel":"每块炸弹数","custom.intervalLabel":"全炸弹棋子间隔（回合）","custom.groupAll":"{group}：全选／清除","custom.start":"开始","custom.back":"返回","opt.off":"关闭","group.1":"1 格","group.2":"2 格","group.3":"3 格","group.4":"4 格","group.5":"4 格＋","group.6":"5 格直线","group.7":"5 格形状","group.8":"5 格形状＋","group.9":"6 格","group.10":"6 格＋","group.11":"9 格 3×3","hud.score":"分数","hud.turn":"回合 {n}","hud.bombTitle":"全炸弹棋子计数环","hud.bombReady":"就绪","hud.bombOff":"关闭","btn.place":"放置","btn.skip":"加速","btn.cancel":"取消","btn.pause":"暂停","hint.exploding.touch":"<strong>点一下加速<\/strong> · 连锁爆破进行中","hint.exploding.pad":"<strong>A 加速<\/strong> · 连锁自动结算中","hint.exploding.key":"<strong>ENTER／空格键加速<\/strong> · 连锁自动结算中","hint.dragging.touch":"拖拽到目标位置后松手；位置不合时棋子会留在手上，可再次拖放 · 填满一行或一列便会引爆","hint.dragging.pad":"方向键移动 · A 放置 · B 取消","hint.dragging.key":"方向键／WASD 移动 · ENTER 放置 · ESC 取消 · 右键微调视角","hint.idle.touch":"点棋子 → 点棋盘，或直接拖放 · 填满一行或一列便会引爆","hint.idle.pad":"←→ 切换棋子 · A 选择 · START 暂停 · Y 静音","hint.idle.key":"←→／Q E 选棋子 · ENTER 拿起 · P 暂停 · M 静音 · R 重设视角","chain.x":"连锁 ×{n}","chain.wave":"第 {i}／{n} 波 · {blast}","chain.bigBomb":"大炸弹！","chain.bigBombSub":"7×7 大爆炸","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"已暂停","modal.score":"分数 {score}","modal.pausedSub":"第 {turn} 回合 · 已清 {cleared} 格","btn.resume":"继续","btn.restart":"重新开始","btn.title":"主画面","btn.playAgain":"再玩一次","confirm.restart":"确定要放弃目前进度并重新开始？","confirm.title":"确定要结束本局并返回主画面？","confirm.cancel":"取消","confirm.ok":"确定","modal.gameOver":"游戏结束","modal.gameOverSub":"已无空间放置剩余棋子 · 棋子 {pieces} · 炸弹 {bombs} · 连锁 {chain} · 清除 {cleared}","toast.lowPerf":"已开启低性能模式","toast.close":"关闭","guide.title":"玩法说明","guide.close":"关闭","guide.s1t":"基本规则","guide.s1b":"棋盘为 10×10。每回合从托盘三块中选一块放到棋盘；方块不会下落，也不可旋转。填满一整行或一整列即会引爆。","guide.s2t":"三步操作","guide.s2b":"① 选棋子：点选托盘上的棋子。② 移动：拖移或点选棋格，绿色代表可以放置。③ 放下：放手或确认即完成放置。触控拖拽时棋子会浮在手指上方；位置不合时棋子会留在手上，不会消失，按 CANCEL 才会取消。","guide.s3t":"爆风范围","guide.s3b":"一次完成的「行数＋列数」决定爆风大小：1 → 十字（5 格）；2 → 十字＋（9 格）；3 → 5×5；4 → 7×7；5 或以上 → 9×9。","guide.s4t":"炸弹与连锁","guide.s4b":"只有位于爆风格上的炸弹才会引爆。引爆波及另一粒炸弹会形成连锁（CHAIN）；每一波清格的得分都比上一波高。","guide.s5t":"大炸弹","guide.s5b":"四粒炸弹拼成 2×2 会即时合成一个大炸弹；大炸弹引爆的范围固定为 7×7，威力最大。","guide.s6t":"全炸弹棋子","guide.s6b":"每隔 8 回合（看右上角的计数环），托盘会出现一块全部由炸弹组成的棋子。","guide.s7t":"计分","guide.s7b":"每个被清格的得分 = 1 ×（1＋连锁波数）＋ 本次完成的行列总数。一次清多行多列，分数会大幅提高。","guide.s8t":"难度","guide.s8b":"休闲：每块 1–2 粒炸弹，第 21 手起加入 5 格形状。普通：每块 0–1 粒炸弹，四成棋子来自炸弹池。专家：41 种形状加权出现。自订：自选形状、炸弹数与全炸弹间隔。","guide.s9t":"操作","guide.s9b":"键盘：←→／Q E 选棋子，方向键／WASD 移动，ENTER 放置，ESC 取消，P 暂停，M 静音，B 音乐，R 重设视角。触控：先点棋子，再点棋格，或直接拖放。手柄：十字键移动，A 放置，B 取消，START 暂停，Y 静音。"},"en":{"lang.label":"Language","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"SOUND: ON","sound.off":"SOUND: OFF","bgm.on":"MUSIC: ON","bgm.off":"MUSIC: OFF","perf.high":"QUALITY: HIGH","perf.low":"QUALITY: LOW","diff.casual":"CASUAL","diff.normal":"NORMAL","diff.expert":"EXPERT","diff.custom":"CUSTOM","diff.casual.desc":"1–2 bombs per piece · 5-block shapes from turn 21","diff.normal.desc":"0–1 bombs per piece · 40% from the bomb pool","diff.expert.desc":"41 weighted shapes · 0–1 bombs per piece","diff.custom.desc":"Choose shapes, bombs and the all-bomb interval","start":"START GAME","guide.btn":"HOW TO PLAY","how1.tag":"1 · PICK","how1.text":"Tap a piece in the tray","how2.tag":"2 · MOVE","how2.text":"Drag it or tap a cell","how3.tag":"3 · PLACE","how3.text":"Complete a row or column to blast","title.hint.touch":"Tap a difficulty, then START GAME","title.hint.pad":"D-PAD to choose · A to start","title.hint.key":"↑↓ choose difficulty · ENTER start · M mute","best":"BEST {score}","newBest":"NEW BEST!","custom.title":"CUSTOM MODE","custom.piecesLabel":"PIECE SELECTION","custom.piecesHint":"Tap a group to toggle it; adjust individual shapes below","custom.bombsLabel":"BOMBS PER PIECE","custom.intervalLabel":"ALL-BOMB INTERVAL (TURNS)","custom.groupAll":"{group}: select all / clear","custom.start":"START","custom.back":"BACK","opt.off":"OFF","group.1":"1-block","group.2":"2-block","group.3":"3-block","group.4":"4-block","group.5":"4-block+","group.6":"5-straight","group.7":"5-shape","group.8":"5-shape+","group.9":"6-block","group.10":"6-block+","group.11":"9-block 3×3","hud.score":"SCORE","hud.turn":"TURN {n}","hud.bombTitle":"All-bomb piece counter","hud.bombReady":"READY","hud.bombOff":"OFF","btn.place":"PLACE","btn.skip":"SKIP","btn.cancel":"CANCEL","btn.pause":"PAUSE","hint.exploding.touch":"<strong>Tap to speed up<\/strong> · chain resolving","hint.exploding.pad":"<strong>A to speed up<\/strong> · chain resolving","hint.exploding.key":"<strong>ENTER / SPACE to speed up<\/strong> · chain resolving","hint.dragging.touch":"Drag to a target cell and release; if it does not fit the piece stays in hand — complete a line to blast","hint.dragging.pad":"D-PAD move · A place · B cancel","hint.dragging.key":"ARROWS / WASD move · ENTER place · ESC cancel · right-drag to tilt view","hint.idle.touch":"Tap a piece then tap the board, or drag and drop · complete a line to blast","hint.idle.pad":"←→ switch piece · A select · START pause · Y mute","hint.idle.key":"←→ / Q E pick · ENTER take · P pause · M mute · R reset view","chain.x":"CHAIN ×{n}","chain.wave":"WAVE {i}/{n} · {blast}","chain.bigBomb":"BIG BOMB!","chain.bigBombSub":"7×7 MEGA BLAST","blast.cross":"Cross","blast.crossPlus":"Cross+","modal.paused":"PAUSED","modal.score":"SCORE {score}","modal.pausedSub":"TURN {turn} · CLEARED {cleared}","btn.resume":"Resume","btn.restart":"Restart","btn.title":"Title","btn.playAgain":"Play Again","confirm.restart":"Discard the current game and restart?","confirm.title":"End this game and return to the title screen?","confirm.cancel":"Cancel","confirm.ok":"Confirm","modal.gameOver":"GAME OVER","modal.gameOverSub":"No space left for the remaining pieces · Pieces {pieces} · Bombs {bombs} · Chain {chain} · Cleared {cleared}","toast.lowPerf":"Low-performance mode enabled","toast.close":"Dismiss","guide.title":"HOW TO PLAY","guide.close":"Close","guide.s1t":"The basics","guide.s1b":"A 10×10 board. Each turn, place one of the three pieces from the tray. Pieces do not fall and cannot be rotated. Fill an entire row or column to trigger a blast.","guide.s2t":"Three steps","guide.s2b":"1 Pick: tap a piece in the tray. 2 Move: drag it or tap a cell — green means it fits. 3 Place: release or confirm. On touch the piece floats above your finger; if the spot does not fit it stays in hand and nothing is lost — only CANCEL puts it back.","guide.s3t":"Blast size","guide.s3b":"The number of rows plus columns completed at once sets the blast: 1 → Cross (5 cells); 2 → Cross+ (9); 3 → 5×5; 4 → 7×7; 5 or more → 9×9.","guide.s4t":"Bombs and chains","guide.s4b":"Only bombs inside the blast area detonate. A detonation that reaches another bomb triggers a chain (CHAIN); each further wave scores more per cell.","guide.s5t":"Big bomb","guide.s5b":"Four bombs forming a 2×2 square merge instantly into one big bomb. A big bomb always blasts a 7×7 area — the strongest blast in the game.","guide.s6t":"All-bomb piece","guide.s6b":"Every 8 turns (see the counter ring at the top right) the tray offers a piece made entirely of bombs.","guide.s7t":"Scoring","guide.s7b":"Each cleared cell scores 1 × (1 + chain wave) + the number of rows and columns completed this turn. Clearing several lines at once multiplies your score.","guide.s8t":"Difficulties","guide.s8b":"Casual: 1–2 bombs per piece; 5-block shapes join from turn 21. Normal: 0–1 bombs per piece; 40% of pieces come from the bomb pool. Expert: 41 shapes with weights. Custom: choose shapes, bombs and the all-bomb interval.","guide.s9t":"Controls","guide.s9b":"Keyboard: ←→ / Q E pick, arrows / WASD move, ENTER place, ESC cancel, P pause, M mute, B music, R reset view. Touch: tap a piece, then tap a cell, or drag and drop. Gamepad: D-pad move, A place, B cancel, START pause, Y mute."},"ja":{"lang.label":"言語","lang.zhHant":"繁中","lang.zhHans":"简中","lang.en":"EN","lang.ja":"日本語","sound.on":"効果音：オン","sound.off":"効果音：オフ","bgm.on":"音楽：オン","bgm.off":"音楽：オフ","perf.high":"画質：高","perf.low":"画質：低","diff.casual":"カジュアル","diff.normal":"ノーマル","diff.expert":"エキスパート","diff.custom":"カスタム","diff.casual.desc":"1 ピース 1–2 爆弾 · 21 手目から 5 ブロック追加","diff.normal.desc":"1 ピース 0–1 爆弾 · 40% は爆弾プール","diff.expert.desc":"41 種の図形を加重 · 1 ピース 0–1 爆弾","diff.custom.desc":"図形・爆弾数・全爆弾間隔を自由設定","start":"ゲーム開始","guide.btn":"遊び方","how1.tag":"① 選択","how1.text":"トレイのピースを選ぶ","how2.tag":"② 移動","how2.text":"ドラッグまたはマスを選ぶ","how3.tag":"③ 設置","how3.text":"一行または一列を埋めると爆発","title.hint.touch":"難易度を選び「ゲーム開始」を押してください","title.hint.pad":"十字キーで選択 · A で開始","title.hint.key":"↑↓ 難易度選択 · ENTER で開始 · M で消音","best":"ベスト {score}","newBest":"新記録！","custom.title":"カスタムモード","custom.piecesLabel":"ピース選択","custom.piecesHint":"グループを押すと一括切替、下で個別に調整できます","custom.bombsLabel":"1 ピースあたりの爆弾数","custom.intervalLabel":"全爆弾ピースの間隔（ターン）","custom.groupAll":"{group}：全選択／解除","custom.start":"開始","custom.back":"戻る","opt.off":"オフ","group.1":"1 ブロック","group.2":"2 ブロック","group.3":"3 ブロック","group.4":"4 ブロック","group.5":"4 ブロック＋","group.6":"5 直線","group.7":"5 図形","group.8":"5 図形＋","group.9":"6 ブロック","group.10":"6 ブロック＋","group.11":"9 ブロック 3×3","hud.score":"スコア","hud.turn":"ターン {n}","hud.bombTitle":"全爆弾ピースのカウンター","hud.bombReady":"準備完了","hud.bombOff":"オフ","btn.place":"設置","btn.skip":"早送り","btn.cancel":"キャンセル","btn.pause":"一時停止","hint.exploding.touch":"<strong>タップで早送り<\/strong> · 連鎖処理中","hint.exploding.pad":"<strong>A で早送り<\/strong> · 連鎖処理中","hint.exploding.key":"<strong>ENTER／スペースで早送り<\/strong> · 連鎖処理中","hint.dragging.touch":"置きたいマスまでドラッグして離します。置けない場合はピースが手元に残るので、もう一度ドラッグできます · 一行または一列で爆発","hint.dragging.pad":"十字キー移動 · A 設置 · B キャンセル","hint.dragging.key":"方向キー／WASD 移動 · ENTER 設置 · ESC キャンセル · 右ドラッグで視点微調整","hint.idle.touch":"ピースを選んで盤面をタップ、またはドラッグ＆ドロップ · 一行または一列で爆発","hint.idle.pad":"←→ ピース切替 · A 選択 · START 一時停止 · Y 消音","hint.idle.key":"←→／Q E ピース · ENTER 選択 · P 一時停止 · M 消音 · R 視点リセット","chain.x":"連鎖 ×{n}","chain.wave":"ウェーブ {i}／{n} · {blast}","chain.bigBomb":"大爆弾！","chain.bigBombSub":"7×7 大爆発","blast.cross":"十字","blast.crossPlus":"十字＋","modal.paused":"一時停止中","modal.score":"スコア {score}","modal.pausedSub":"ターン {turn} · 消去 {cleared}","btn.resume":"再開","btn.restart":"最初から","btn.title":"タイトル","btn.playAgain":"もう一度","confirm.restart":"現在の進行を破棄して最初からやり直しますか？","confirm.title":"このゲームを終了してタイトルに戻りますか？","confirm.cancel":"キャンセル","confirm.ok":"決定","modal.gameOver":"ゲームオーバー","modal.gameOverSub":"残りのピースを置ける場所がありません · ピース {pieces} · 爆弾 {bombs} · 連鎖 {chain} · 消去 {cleared}","toast.lowPerf":"低負荷モードを有効にしました","toast.close":"閉じる","guide.title":"遊び方","guide.close":"閉じる","guide.s1t":"基本ルール","guide.s1b":"盤面は 10×10。毎ターン、トレイの 3 つのピースから 1 つを盤面に置きます。ピースは落下せず、回転もできません。一行または一列を埋めると爆発します。","guide.s2t":"3 つの操作","guide.s2b":"① 選択：トレイのピースをタップします。② 移動：ドラッグするかマスを選択します（緑は配置可能）。③ 設置：指を離すか確定すると配置されます。タッチ操作ではピースが指の上に浮いて表示されます。置けない場所で離してもピースは手元に残り、CANCEL を押したときだけ戻ります。","guide.s3t":"爆風の範囲","guide.s3b":"一度に完成した行と列の合計が爆風の大きさを決めます：1 → 十字（5 マス）；2 → 十字＋（9 マス）；3 → 5×5；4 → 7×7；5 以上 → 9×9。","guide.s4t":"爆弾と連鎖","guide.s4b":"爆風の範囲にある爆弾だけが起爆します。起爆が別の爆弾に届くと連鎖（CHAIN）になり、後のウェーブほど 1 マスの得点が高くなります。","guide.s5t":"大爆弾","guide.s5b":"爆弾 4 つが 2×2 に並ぶと即座に 1 つの大爆弾に合体します。大爆弾の爆風は常に 7×7 で、最も強力です。","guide.s6t":"全爆弾ピース","guide.s6b":"8 ターンごと（右上のカウンターリング参照）に、すべてが爆弾でできたピースがトレイに現れます。","guide.s7t":"得点","guide.s7b":"消去した 1 マスの得点＝1×（1＋連鎖ウェーブ数）＋そのターンに完成した行と列の合計。一度に複数の行・列を消すと得点が大きく伸びます。","guide.s8t":"難易度","guide.s8b":"カジュアル：1 ピース 1–2 爆弾、21 手目から 5 ブロック図形が追加。ノーマル：1 ピース 0–1 爆弾、40% は爆弾プールから。エキスパート：41 種の図形を加重で出現。カスタム：図形・爆弾数・全爆弾間隔を自由に設定。","guide.s9t":"操作方法","guide.s9b":"キーボード：←→／Q E ピース選択、方向キー／WASD 移動、ENTER 設置、ESC キャンセル、P 一時停止、M 消音、B 音楽、R 視点リセット。タッチ：ピースを選んでからマスをタップ、またはドラッグ＆ドロップ。ゲームパッド：十字キー移動、A 設置、B キャンセル、START 一時停止、Y 消音。"}};
 
   function normalizeLang(code) {
     if (!code || typeof code !== 'string') return null;
@@ -2985,8 +3001,8 @@ body.portrait .guide-sec {
       depthWrite: false
     });
 
-    var matGhostOk = new THREE.MeshBasicMaterial({ color: C.GHOST_OK, transparent: true, opacity: 0.56, depthWrite: false });
-    var matGhostNo = new THREE.MeshBasicMaterial({ color: C.GHOST_NO, transparent: true, opacity: 0.56, depthWrite: false });
+    var matGhostOk = new THREE.MeshBasicMaterial({ color: C.GHOST_OK, transparent: true, opacity: 0.48, depthWrite: false });
+    var matGhostNo = new THREE.MeshBasicMaterial({ color: C.GHOST_NO, transparent: true, opacity: 0.48, depthWrite: false });
     var matXDark = new THREE.MeshBasicMaterial({ color: 0x050510 });
     var matXWhite = new THREE.MeshBasicMaterial({ color: 0xffffff });
     var matBlastCell = new THREE.MeshBasicMaterial({ color: 0xff8c24, transparent: true, opacity: 0.42, depthWrite: false });
@@ -3115,6 +3131,34 @@ body.portrait .guide-sec {
     ghostXDarkMesh.frustumCulled = ghostXWhiteMesh.frustumCulled = false;
     ghostOkMesh.count = ghostNoMesh.count = ghostXDarkMesh.count = ghostXWhiteMesh.count = 0;
     boardGroup.add(ghostOkMesh, ghostNoMesh, ghostXDarkMesh, ghostXWhiteMesh);
+
+    // ── Floating Dragged Piece (3D lifted piece above ghost + subtle HIGH halo) ──
+    var floatBlockMesh = new THREE.InstancedMesh(initialLowPerf ? geoBlockLow : geoBlockHigh, initM.block, 9);
+    var floatBombBodyMesh = new THREE.InstancedMesh(initialLowPerf ? geoBombBodyLow : geoBombBodyHigh, initM.bombRed, 9);
+    var floatBombCapMesh = new THREE.InstancedMesh(initialLowPerf ? geoBombCapLow : geoBombCapHigh, initM.cap, 9);
+    var floatBombFuseMesh = new THREE.InstancedMesh(initialLowPerf ? geoBombFuseLow : geoBombFuseHigh, initM.fuse, 9);
+    var floatBombSparkMesh = new THREE.InstancedMesh(geoBombSpark, matSparkRed, 9);
+    floatBlockMesh.castShadow = floatBombBodyMesh.castShadow = true;
+    floatBlockMesh.frustumCulled = floatBombBodyMesh.frustumCulled = floatBombCapMesh.frustumCulled = false;
+    floatBombFuseMesh.frustumCulled = floatBombSparkMesh.frustumCulled = false;
+    floatBlockMesh.count = floatBombBodyMesh.count = floatBombCapMesh.count = floatBombFuseMesh.count = floatBombSparkMesh.count = 0;
+    boardGroup.add(floatBlockMesh, floatBombBodyMesh, floatBombCapMesh, floatBombFuseMesh, floatBombSparkMesh);
+
+    var geoFloatHalo = new THREE.PlaneGeometry(1, 1);
+    geoFloatHalo.rotateX(-Math.PI / 2);
+    var matFloatHalo = new THREE.MeshBasicMaterial({
+      map: texGlow,
+      color: 0x60f0b0,
+      transparent: true,
+      opacity: 0.30,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    var floatHaloMesh = new THREE.Mesh(geoFloatHalo, matFloatHalo);
+    floatHaloMesh.visible = false;
+    floatHaloMesh.frustumCulled = false;
+    boardGroup.add(floatHaloMesh);
+    var floatVisibleState = false;
 
     // ── 3D Cursor (Gold ring + corner brackets + dark halo backing) ──
     var cursorGroup = new THREE.Group();
@@ -3300,6 +3344,7 @@ body.portrait .guide-sec {
       { x: 7.7, z: 0.0,   w: 3.0, d: 2.8 },
       { x: 7.7, z: 3.35,  w: 3.0, d: 2.8 }
     ];
+    var trayHitRects = [[0, 0, 44, 44], [0, 0, 44, 44], [0, 0, 44, 44]];
     var cachedLayout = {
       orient: 'landscape',
       board: [0, 0, 100, 100],
@@ -3359,6 +3404,11 @@ body.portrait .guide-sec {
       trayBombBodyMesh.geometry = gBmb; trayBombBodyMesh.material = m.bombRed;
       trayBombCapMesh.geometry = gCap; trayBombCapMesh.material = m.cap;
       trayBombFuseMesh.geometry = gFus; trayBombFuseMesh.material = m.fuse;
+      floatBlockMesh.geometry = gBlk; floatBlockMesh.material = m.block;
+      floatBombBodyMesh.geometry = gBmb; floatBombBodyMesh.material = m.bombRed;
+      floatBombCapMesh.geometry = gCap; floatBombCapMesh.material = m.cap;
+      floatBombFuseMesh.geometry = gFus; floatBombFuseMesh.material = m.fuse;
+      if (isLowPerf) floatHaloMesh.visible = false;
       for (var i = 0; i < 3; i++) trayPads[i].material = m.trayPad;
 
       visStats.spriteTotal = isLowPerf ? MAX_FLAMES_LOW : MAX_FLAMES_HIGH;
@@ -3561,6 +3611,53 @@ body.portrait .guide-sec {
         Math.round((tMaxY - tMinY) * 10) / 10
       ];
 
+      // Compute non-overlapping expanded 2D tray hit rects (+10 CSS px padding, >= 44x44)
+      var hitPad = 10;
+      var rawHits = [];
+      for (var hk = 0; hk < slotRects.length; hk++) {
+        var srh = slotRects[hk];
+        var hx0 = srh[0] - hitPad;
+        var hy0 = srh[1] - hitPad;
+        var hx1 = srh[0] + srh[2] + hitPad;
+        var hy1 = srh[1] + srh[3] + hitPad;
+        if (hx1 - hx0 < 44) {
+          var hcx = (hx0 + hx1) * 0.5;
+          hx0 = hcx - 22; hx1 = hcx + 22;
+        }
+        if (hy1 - hy0 < 44) {
+          var hcy = (hy0 + hy1) * 0.5;
+          hy0 = hcy - 22; hy1 = hcy + 22;
+        }
+        rawHits.push([hx0, hy0, hx1, hy1]);
+      }
+      if (rawHits.length === 3) {
+        if (orient === 'landscape') {
+          for (var hl = 0; hl < 2; hl++) {
+            if (rawHits[hl][3] > rawHits[hl + 1][1] - 1) {
+              var midHY = (slotRects[hl][1] + slotRects[hl][3] + slotRects[hl + 1][1]) * 0.5;
+              rawHits[hl][3] = midHY - 0.5;
+              rawHits[hl + 1][1] = midHY + 0.5;
+            }
+          }
+        } else {
+          for (var hp = 0; hp < 2; hp++) {
+            if (rawHits[hp][2] > rawHits[hp + 1][0] - 1) {
+              var midHX = (slotRects[hp][0] + slotRects[hp][2] + slotRects[hp + 1][0]) * 0.5;
+              rawHits[hp][2] = midHX - 0.5;
+              rawHits[hp + 1][0] = midHX + 0.5;
+            }
+          }
+        }
+      }
+      trayHitRects = rawHits.map(function (b) {
+        return [
+          Math.round(b[0] * 10) / 10,
+          Math.round(b[1] * 10) / 10,
+          Math.round((b[2] - b[0]) * 10) / 10,
+          Math.round((b[3] - b[1]) * 10) / 10
+        ];
+      });
+
       cachedLayout = {
         orient: orient,
         board: boardRect,
@@ -3603,26 +3700,51 @@ body.portrait .guide-sec {
       return hitPoint;
     }
 
+    function worldToClient(wx, wy, wz) {
+      projVec.set(wx, wy || 0, wz);
+      projVec.project(camera);
+      return {
+        x: (projVec.x * 0.5 + 0.5) * viewportW,
+        y: (-projVec.y * 0.5 + 0.5) * viewportH
+      };
+    }
+
     function hitTestTray(clientX, clientY) {
-      var pt = clientToBoardPoint(clientX, clientY);
-      if (!pt) return -1;
-      for (var i = 0; i < 3; i++) {
-        var s = traySlotCenters[i];
-        if (Math.abs(pt.x - s.x) <= s.w * 0.56 && Math.abs(pt.z - s.z) <= s.d * 0.56) {
+      for (var i = 0; i < trayHitRects.length; i++) {
+        var r = trayHitRects[i];
+        if (clientX >= r[0] && clientX <= r[0] + r[2] && clientY >= r[1] && clientY <= r[1] + r[3]) {
           return i;
         }
       }
-      return -1;
+      var pt = clientToBoardPoint(clientX, clientY);
+      if (!pt) return -1;
+      var bestIdx = -1;
+      var bestDist = Infinity;
+      for (var j = 0; j < 3; j++) {
+        var s = traySlotCenters[j];
+        var maxHalfX = orient === 'portrait' ? Math.min(s.w * 0.62, 1.56) : s.w * 0.62;
+        var maxHalfZ = orient === 'landscape' ? Math.min(s.d * 0.62, 1.66) : s.d * 0.62;
+        var dx = Math.abs(pt.x - s.x);
+        var dz = Math.abs(pt.z - s.z);
+        if (dx <= maxHalfX && dz <= maxHalfZ) {
+          var d2 = dx * dx + dz * dz;
+          if (d2 < bestDist) { bestDist = d2; bestIdx = j; }
+        }
+      }
+      return bestIdx;
     }
 
-    function hitTestBoard(clientX, clientY, touchLiftCells) {
+    function hitTestBoard(clientX, clientY, touchLiftCells, tolerance) {
       var pt = clientToBoardPoint(clientX, clientY);
       if (!pt) return null;
-      var z = pt.z - (touchLiftCells || 0);
-      var c = Math.floor(pt.x + 5);
-      var r = Math.floor(z + 5);
-      if (r >= 0 && r < 10 && c >= 0 && c < 10) return { r: r, c: c };
-      return null;
+      var lift = touchLiftCells || 0;
+      var tol = (typeof tolerance === 'number' && isFinite(tolerance)) ? tolerance : (lift > 0 ? 0.6 : 0.25);
+      var x = pt.x;
+      var z = pt.z - lift;
+      if (x < -5 - tol || x > 5 + tol || z < -5 - tol || z > 5 + tol) return null;
+      var c = Math.max(0, Math.min(9, Math.floor(x + 5)));
+      var r = Math.max(0, Math.min(9, Math.floor(z + 5)));
+      return { r: r, c: c };
     }
 
     // ── FX Spawners ──
@@ -4280,6 +4402,10 @@ body.portrait .guide-sec {
       syncBoardFromGrid(TITLE_DEMO_GRID, null, null, tSec * 1000, tSec, true);
       trayBlockMesh.count = trayBombBodyMesh.count = trayBombCapMesh.count = 0;
       trayBombFuseMesh.count = trayBombSparkMesh.count = 0;
+      floatBlockMesh.count = floatBombBodyMesh.count = floatBombCapMesh.count = 0;
+      floatBombFuseMesh.count = floatBombSparkMesh.count = 0;
+      floatHaloMesh.visible = false;
+      floatVisibleState = false;
       ghostOkMesh.count = ghostNoMesh.count = ghostXDarkMesh.count = ghostXWhiteMesh.count = 0;
       blastCellMesh.count = blastBombMesh.count = clearMesh.count = 0;
       cursorGroup.visible = false;
@@ -4349,7 +4475,15 @@ body.portrait .guide-sec {
       blastBombMesh.count = bbi;
       if (bbi > 0) blastBombMesh.instanceMatrix.needsUpdate = true;
 
-      // 5. Ghost Preview (valid green / invalid red + non-color X bars)
+      // 5. Ghost Preview (valid green / invalid red + non-color X bars + 140ms reject pulse)
+      var rejRem = (fx && fx.rejectPulseUntil && nowMs < fx.rejectPulseUntil)
+        ? Math.max(0, Math.min(1, (fx.rejectPulseUntil - nowMs) / 140))
+        : 0;
+      matGhostNo.opacity = 0.48 + 0.44 * rejRem;
+      matGhostNo.color.setHex(rejRem > 0.25 ? 0xff4545 : C.GHOST_NO);
+      matGhostOk.opacity = 0.48 + 0.34 * rejRem;
+      matGhostOk.color.setHex(rejRem > 0.25 ? 0xff5555 : C.GHOST_OK);
+
       var gOk = 0, gNo = 0, gXd = 0, gXw = 0;
       if (game.state === GameState.DRAGGING && game.dragged) {
         var blocks = game.dragged.blocks;
@@ -4392,6 +4526,74 @@ body.portrait .guide-sec {
       ghostXDarkMesh.count = gXd; if (gXd > 0) ghostXDarkMesh.instanceMatrix.needsUpdate = true;
       ghostXWhiteMesh.count = gXw; if (gXw > 0) ghostXWhiteMesh.instanceMatrix.needsUpdate = true;
 
+      // 5b. Floating 3D Piece above ghost (y ≈ +1.05, HIGH bob + subtle halo, LOW static visible)
+      var fbi = 0, fbmi = 0;
+      if (game.state === GameState.DRAGGING && game.dragged) {
+        var fPiece = game.dragged;
+        var fBlocks = fPiece.blocks;
+        var fAllowBob = !isLowPerf && !isReduced;
+        var fBob = fAllowBob ? Math.sin(tSec * (Math.PI * 2 / 2.2)) * 0.04 : 0;
+        var fBaseY = 1.05 + fBob;
+        var fScale = 1.04;
+        var fMinX = Infinity, fMaxX = -Infinity, fMinZ = Infinity, fMaxZ = -Infinity;
+        for (var fi2 = 0; fi2 < fBlocks.length; fi2++) {
+          var fr = game.dragR + fBlocks[fi2][0];
+          var fc = game.dragC + fBlocks[fi2][1];
+          var fxw = fc - 4.5, fzw = fr - 4.5;
+          if (fxw < fMinX) fMinX = fxw;
+          if (fxw > fMaxX) fMaxX = fxw;
+          if (fzw < fMinZ) fMinZ = fzw;
+          if (fzw > fMaxZ) fMaxZ = fzw;
+          tmpQuat.set(0, 0, 0, 1);
+          tmpScale.set(fScale, fScale, fScale);
+          if (fPiece.bombs[fi2] === 1) {
+            if (fbmi < 9) {
+              tmpPos.set(fxw, fBaseY, fzw);
+              tmpMat.compose(tmpPos, tmpQuat, tmpScale);
+              floatBombBodyMesh.setMatrixAt(fbmi, tmpMat);
+              floatBombCapMesh.setMatrixAt(fbmi, tmpMat);
+              floatBombFuseMesh.setMatrixAt(fbmi, tmpMat);
+              var fsp = fAllowBob ? (1.05 + 0.25 * Math.sin(tSec * 6 * Math.PI * 2 + fi2 * 1.7)) : 1.0;
+              tmpPos.set(fxw + SMALL_SPARK_X * fScale, fBaseY + SMALL_SPARK_Y * fScale, fzw + SMALL_SPARK_Z * fScale);
+              tmpScale.set(fScale * fsp, fScale * fsp, fScale * fsp);
+              tmpMat.compose(tmpPos, tmpQuat, tmpScale);
+              floatBombSparkMesh.setMatrixAt(fbmi, tmpMat);
+              fbmi++;
+            }
+          } else {
+            if (fbi < 9) {
+              tmpPos.set(fxw, 0.41 * fScale + fBaseY, fzw);
+              tmpMat.compose(tmpPos, tmpQuat, tmpScale);
+              floatBlockMesh.setMatrixAt(fbi++, tmpMat);
+            }
+          }
+        }
+        floatVisibleState = (fbi + fbmi) > 0;
+        if (!isLowPerf && floatVisibleState) {
+          var fcx = (fMinX + fMaxX) * 0.5;
+          var fcz = (fMinZ + fMaxZ) * 0.5;
+          var fSpanX = Math.max(1.8, (fMaxX - fMinX) + 2.2);
+          var fSpanZ = Math.max(1.8, (fMaxZ - fMinZ) + 2.2);
+          floatHaloMesh.position.set(fcx, 0.06, fcz);
+          floatHaloMesh.scale.set(fSpanX, 1, fSpanZ);
+          matFloatHalo.color.setHex((game.validPos && rejRem <= 0.2) ? 0x60f0b0 : 0xff4c55);
+          matFloatHalo.opacity = (rejRem > 0.1)
+            ? (0.45 + 0.35 * rejRem)
+            : (0.30 + (fAllowBob ? Math.sin(tSec * (Math.PI * 2 / 2.2)) * 0.05 : 0));
+          floatHaloMesh.visible = true;
+        } else {
+          floatHaloMesh.visible = false;
+        }
+      } else {
+        floatVisibleState = false;
+        floatHaloMesh.visible = false;
+      }
+      floatBlockMesh.count = fbi; if (fbi > 0) floatBlockMesh.instanceMatrix.needsUpdate = true;
+      floatBombBodyMesh.count = fbmi; if (fbmi > 0) floatBombBodyMesh.instanceMatrix.needsUpdate = true;
+      floatBombCapMesh.count = fbmi; if (fbmi > 0) floatBombCapMesh.instanceMatrix.needsUpdate = true;
+      floatBombFuseMesh.count = fbmi; if (fbmi > 0) floatBombFuseMesh.instanceMatrix.needsUpdate = true;
+      floatBombSparkMesh.count = fbmi; if (fbmi > 0) floatBombSparkMesh.instanceMatrix.needsUpdate = true;
+
       // 6. 3D Cursor
       if ((game.cursorActive || fx.onboarding) && (game.state === GameState.IDLE || game.state === GameState.DRAGGING)) {
         cursorGroup.visible = true;
@@ -4417,11 +4619,12 @@ body.portrait .guide-sec {
         if (si2 >= game.pieces.length) continue;
         var piece = game.pieces[si2];
         var isDragged = (game.state === GameState.DRAGGING && si2 === game.dragIdx);
+        if (isDragged) continue;
         var bb = piece.bbox(); // [w, h]
         var maxSpan = Math.max(bb[0], bb[1]);
         var baseCell = Math.min(0.62, 2.38 / Math.max(1, maxSpan));
-        var pScale = isDragged ? baseCell * 0.72 : (isSel ? baseCell * 1.12 : baseCell);
-        var liftY = isDragged ? 0.14 : (isSel ? 0.42 + (isReduced ? 0 : Math.sin(tSec * 4.5) * 0.06) : 0.08);
+        var pScale = isSel ? baseCell * 1.12 : baseCell;
+        var liftY = isSel ? 0.42 + (isReduced ? 0 : Math.sin(tSec * 4.5) * 0.06) : 0.08;
 
         var cx0 = (bb[0] - 1) * 0.5;
         var cz0 = (bb[1] - 1) * 0.5;
@@ -4460,7 +4663,7 @@ body.portrait .guide-sec {
       trayBombCapMesh.count = tbmi; trayBombCapMesh.instanceMatrix.needsUpdate = true;
       trayBombFuseMesh.count = tbmi; trayBombFuseMesh.instanceMatrix.needsUpdate = true;
       trayBombSparkMesh.count = tbmi; trayBombSparkMesh.instanceMatrix.needsUpdate = true;
-      visStats.meshTotal = visStats.blocks + visStats.bombs + visStats.singleLargeBombs + visStats.bigBombs + tbi + tbmi;
+      visStats.meshTotal = visStats.blocks + visStats.bombs + visStats.singleLargeBombs + visStats.bigBombs + tbi + tbmi + fbi + fbmi;
 
       // 8. Shockwaves
       for (var swi = 0; swi < MAX_SHOCKWAVES; swi++) {
@@ -4584,6 +4787,7 @@ body.portrait .guide-sec {
         clearMesh, blastCellMesh, blastBombMesh, ghostOkMesh, ghostNoMesh,
         ghostXDarkMesh, ghostXWhiteMesh,
         trayBlockMesh, trayBombBodyMesh, trayBombCapMesh, trayBombFuseMesh, trayBombSparkMesh,
+        floatBlockMesh, floatBombBodyMesh, floatBombCapMesh, floatBombFuseMesh, floatBombSparkMesh,
         particleMesh
       ];
       var prevVis = [];
@@ -4600,6 +4804,9 @@ body.portrait .guide-sec {
       cursorGroup.position.set(0, 0.04, 0);
       cursorGroup.scale.set(0.0001, 1, 0.0001);
       cursorGroup.visible = true;
+      floatHaloMesh.position.set(0, 0.06, 0);
+      floatHaloMesh.scale.set(0.0001, 1, 0.0001);
+      floatHaloMesh.visible = true;
       for (var sf = 0; sf < 3; sf++) {
         flamePool[sf].sprite.position.set(0, -10, 0);
         flamePool[sf].sprite.scale.set(0.001, 0.001, 1);
@@ -4613,9 +4820,16 @@ body.portrait .guide-sec {
       emberGeo.setDrawRange(0, 1);
       emberPoints.visible = true;
 
-      // Render once in opposite perf mode, then restore initial mode so both HIGH & LOW geometries/textures are uploaded once
+      // Render once in initial mode, then opposite perf mode, then restore so ALL HIGH & LOW geometries/textures upload once
       var startLow = isLowPerf;
+      renderer.render(scene, camera);
       setLowPerfMode(!startLow);
+      if (startLow) {
+        emberGeo.setDrawRange(0, 1);
+        emberPoints.visible = true;
+        floatHaloMesh.visible = true;
+        renderer.render(scene, camera);
+      }
       setLowPerfMode(startLow);
 
       for (var j = 0; j < pools.length; j++) {
@@ -4626,6 +4840,8 @@ body.portrait .guide-sec {
       shockPool[0].mesh.scale.set(1, 1, 1);
       cursorGroup.visible = false;
       cursorGroup.scale.set(1, 1, 1);
+      floatHaloMesh.visible = false;
+      floatHaloMesh.scale.set(1, 1, 1);
       for (var sf2 = 0; sf2 < 3; sf2++) {
         flamePool[sf2].sprite.visible = false;
         flamePool[sf2].mat.opacity = 0;
@@ -4645,6 +4861,9 @@ body.portrait .guide-sec {
       getOrbit: function () { return { yaw: orbitYawDeg, pitch: orbitPitchDeg }; },
       hitTestTray: hitTestTray,
       hitTestBoard: hitTestBoard,
+      worldToClient: worldToClient,
+      trayHitRects: function () { return trayHitRects.map(function (r) { return r.slice(); }); },
+      isFloatVisible: function () { return floatVisibleState; },
       spawnShockwave: spawnShockwave,
       spawnWaveFlames: spawnWaveFlames,
       spawnFxDemo: spawnFxDemo,
@@ -4677,7 +4896,11 @@ body.portrait .guide-sec {
   // ═══════════════════════════════════════════════════════════════════════
   // 4. APPLICATION CONTROLLER, I18N, BGM, GUIDE, UI, INPUT, __BL, SELFTEST
   // ═══════════════════════════════════════════════════════════════════════
-  var VERSION = '1.2.0';
+  var VERSION = '1.3.0';
+  var TOUCH_LIFT_CELLS = 2.0;
+  var TOUCH_LIFT_MIN_PX = 56;
+  var TOUCH_BOARD_TOL = 0.6;
+  var MOUSE_BOARD_TOL = 0.25;
   var RING_CIRC = 56.55; // 2 * PI * 9
   var BGM_BASE_VOL = 0.32;
   var BGM_DUCK_FACTOR = 0.35;
@@ -4925,6 +5148,7 @@ body.portrait .guide-sec {
     shakeAmp: 0,
     scoreShown: 0,
     scorePopUntil: 0,
+    rejectPulseUntil: 0,
     bufferedAt: -1e9,
     onboarding: false,
     bombWarned: false
@@ -5652,6 +5876,7 @@ body.portrait .guide-sec {
     fx.shakeAmp = 0;
     fx.scoreShown = game ? game.score : 0;
     fx.scorePopUntil = 0;
+    fx.rejectPulseUntil = 0;
     fx.bufferedAt = -1e9;
     fx.bombWarned = false;
     scene3d.clearFx();
@@ -5667,6 +5892,11 @@ body.portrait .guide-sec {
     game = new Game(lastDiff, lastCustom, new DetRng(useSeed));
     isPaused = false;
     isNewBest = false;
+    activeDragPointer = null;
+    dragMovedToBoard = false;
+    dragOnBoard = false;
+    dragMoved = false;
+    dragStartedOnTray = false;
     bgmCtrl.setDucked(false);
     resetFxState();
     showScreen('game');
@@ -5741,16 +5971,56 @@ body.portrait .guide-sec {
     syncHud();
   }
 
+  function computeTouchLift() {
+    var lay = scene3d.layout();
+    var cellPx = Math.max(1, (lay.board[3] || 300) / 10);
+    var liftPx = Math.max(TOUCH_LIFT_MIN_PX, TOUCH_LIFT_CELLS * cellPx);
+    return {
+      liftCells: TOUCH_LIFT_CELLS,
+      liftPx: Math.round(liftPx * 10) / 10,
+      liftCellsEff: liftPx / cellPx
+    };
+  }
+
+  function triggerRejectFeedback() {
+    sound.play('cancel');
+    buzz(4);
+    fx.rejectPulseUntil = fx.timeMs + 140;
+  }
+
+  function syncSceneNow() {
+    if (game && (screen === 'game' || screen === 'pause' || screen === 'gameover')) {
+      scene3d.syncGame(game, fx, fx.timeMs * 0.001, 0);
+      scene3d.render();
+    }
+  }
+
+  function clearPointerDragState() {
+    activeDragPointer = null;
+    dragMovedToBoard = false;
+    dragOnBoard = false;
+    dragMoved = false;
+    dragStartedOnTray = false;
+  }
+
   function commitPlacementUI() {
     if (!game || game.state !== GameState.DRAGGING) return false;
+    if (!game.dragged || !game.validPos) {
+      triggerRejectFeedback();
+      syncHud();
+      syncSceneNow();
+      return false;
+    }
     var dragged = game.dragged;
     var dr = game.dragR, dc = game.dragC;
     var placed = game.placePiece();
     if (!placed) {
-      sound.play('cancel');
+      triggerRejectFeedback();
       syncHud();
+      syncSceneNow();
       return false;
     }
+    clearPointerDragState();
     var hasMerge = Boolean(game.lastMerged && game.lastMerged.length > 0);
     if (getSpeedScale() > 0 && dragged) {
       for (var i = 0; i < dragged.blocks.length; i++) {
@@ -5791,13 +6061,18 @@ body.portrait .guide-sec {
       if (game.state === GameState.GAME_OVER) openGameOverModal();
     }
     syncHud();
+    syncSceneNow();
     return true;
   }
 
-  // ── Pointer & Touch Input (Unified pointerdown/move/up/cancel + >=120ms pick gate) ──
+  // ── Pointer & Touch Input (v1.3 touch-friendly: 2-cell/56px lift, float piece, keep-drag on invalid) ──
   var pickedAt = 0;
   var activeDragPointer = null;
   var dragMovedToBoard = false;
+  var dragOnBoard = false;
+  var dragMoved = false;
+  var dragStartedOnTray = false;
+  var dragStartX = 0, dragStartY = 0;
   var dragPointerType = 'mouse';
   var orbitPointer = null;
   var orbitStartX = 0, orbitStartY = 0;
@@ -5819,8 +6094,8 @@ body.portrait .guide-sec {
       touchPointers[e.pointerId] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(touchPointers);
       if (ids.length === 2) {
-        // 2-finger micro-orbit
-        activeDragPointer = null;
+        // 2-finger micro-orbit (does not cancel held piece)
+        clearPointerDragState();
         var p0 = touchPointers[ids[0]], p1 = touchPointers[ids[1]];
         orbitPointer = 'pinch';
         orbitStartX = (p0.x + p1.x) * 0.5;
@@ -5859,28 +6134,48 @@ body.portrait .guide-sec {
     // 1. Check tray piece hit
     var trayIdx = scene3d.hitTestTray(e.clientX, e.clientY);
     if (trayIdx >= 0 && trayIdx < game.pieces.length) {
+      // Re-tapping the currently held tray slot toggles it back down (explicit cancel)
+      if (game.state === GameState.DRAGGING && trayIdx === game.dragIdx) {
+        game.cancelDrag();
+        clearPointerDragState();
+        sound.play('cancel');
+        buzz(4);
+        syncHud();
+        syncSceneNow();
+        e.preventDefault();
+        return;
+      }
       game.selectedPieceIdx = trayIdx;
       game.selectPiece(trayIdx);
       pickedAt = performance.now();
       activeDragPointer = e.pointerId;
       dragMovedToBoard = false;
+      dragOnBoard = false;
+      dragMoved = false;
+      dragStartedOnTray = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
       dragPointerType = e.pointerType || 'mouse';
       sound.play('confirm');
       buzz(6);
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       syncHud();
+      syncSceneNow();
       e.preventDefault();
       return;
     }
 
-    // 2. Check board cell hit
-    var cell = scene3d.hitTestBoard(e.clientX, e.clientY, 0);
+    // 2. Check board cell hit (expanded touch tolerance 0.6 vs mouse 0.25)
+    var isTouchLike = (e.pointerType === 'touch' || e.pointerType === 'pen');
+    var boardTol = isTouchLike ? TOUCH_BOARD_TOL : MOUSE_BOARD_TOL;
+    var cell = scene3d.hitTestBoard(e.clientX, e.clientY, 0, boardTol);
     if (cell) {
       if (game.state === GameState.DRAGGING) {
-        // Respect >= 120ms gate between picking and placing
-        if (performance.now() - pickedAt < 120) {
+        // 120ms pick gate only for mouse (touch/pen bypasses so fast tap-tap never drops)
+        if (!isTouchLike && performance.now() - pickedAt < 120) {
           game.setCursor(cell.r, cell.c);
           syncHud();
+          syncSceneNow();
           e.preventDefault();
           return;
         }
@@ -5888,16 +6183,40 @@ body.portrait .guide-sec {
         if (game.validPos) {
           commitPlacementUI();
         } else {
+          // Invalid/occupied cell: stay DRAGGING, show red ghost + soft reject, allow dragging from here
           activeDragPointer = e.pointerId;
-          dragMovedToBoard = true;
           dragPointerType = e.pointerType || 'mouse';
-          sound.play('cancel');
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragMoved = false;
+          dragMovedToBoard = true;
+          dragOnBoard = true;
+          dragStartedOnTray = false;
+          triggerRejectFeedback();
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
           syncHud();
+          syncSceneNow();
         }
       } else if (game.state === GameState.IDLE) {
         game.setCursor(cell.r, cell.c);
         syncHud();
+        syncSceneNow();
       }
+      e.preventDefault();
+      return;
+    }
+
+    // 3. Off-board pointerdown while DRAGGING: stay DRAGGING & allow dragging back onto board
+    if (game.state === GameState.DRAGGING) {
+      activeDragPointer = e.pointerId;
+      dragPointerType = e.pointerType || 'mouse';
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragMoved = false;
+      dragMovedToBoard = false;
+      dragOnBoard = false;
+      dragStartedOnTray = false;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       e.preventDefault();
     }
   });
@@ -5927,48 +6246,64 @@ body.portrait .guide-sec {
     if (screen !== 'game' || !game || isPaused || game.state !== GameState.DRAGGING) return;
 
     if (activeDragPointer === e.pointerId) {
-      var lift = (dragPointerType === 'touch') ? 1.1 : 0;
-      var cell = scene3d.hitTestBoard(e.clientX, e.clientY, lift);
+      var mdx = e.clientX - dragStartX;
+      var mdy = e.clientY - dragStartY;
+      if (mdx * mdx + mdy * mdy >= 16) dragMoved = true;
+      var isTouchLike = (dragPointerType === 'touch' || dragPointerType === 'pen');
+      var lift = isTouchLike ? computeTouchLift().liftCellsEff : 0;
+      var tol = isTouchLike ? TOUCH_BOARD_TOL : MOUSE_BOARD_TOL;
+      var cell = scene3d.hitTestBoard(e.clientX, e.clientY, lift, tol);
       if (cell) {
         dragMovedToBoard = true;
+        dragOnBoard = true;
         // Center piece bbox on pointer cell while dragging
         var bb = game.dragged ? game.dragged.bbox() : [1, 1];
         var ar = Math.max(0, Math.min(9, cell.r - Math.floor((bb[1] - 1) / 2)));
         var ac = Math.max(0, Math.min(9, cell.c - Math.floor((bb[0] - 1) / 2)));
         game.setCursor(ar, ac);
         syncHud();
+        syncSceneNow();
+      } else {
+        dragOnBoard = false;
       }
     } else if (e.pointerType === 'mouse' && activeDragPointer === null) {
       // Hover preview while piece is selected via click/tap
-      var hCell = scene3d.hitTestBoard(e.clientX, e.clientY, 0);
+      var hCell = scene3d.hitTestBoard(e.clientX, e.clientY, 0, MOUSE_BOARD_TOL);
       if (hCell) {
         game.setCursor(hCell.r, hCell.c);
         syncHud();
+        syncSceneNow();
       }
     }
   });
 
-  function endPointer(e, cancelled) {
+  function endPointer(e) {
     if (e.pointerType === 'touch') delete touchPointers[e.pointerId];
     if (orbitPointer === e.pointerId || (orbitPointer === 'pinch' && Object.keys(touchPointers).length < 2)) {
       orbitPointer = null;
     }
     if (activeDragPointer === e.pointerId) {
-      activeDragPointer = null;
+      var wasMovedToBoard = dragMovedToBoard;
+      var wasOnBoard = dragOnBoard;
+      var wasMoved = dragMoved;
+      var wasFromTray = dragStartedOnTray;
+      clearPointerDragState();
       if (screen === 'game' && game && game.state === GameState.DRAGGING) {
-        if (cancelled) {
-          game.cancelDrag();
+        if (wasMovedToBoard && wasOnBoard && game.validPos) {
+          commitPlacementUI();
+        } else {
+          // Never cancelDrag on invalid / off-board release or pointercancel: piece stays in hand!
+          if (wasMoved || (!wasFromTray && !wasOnBoard)) {
+            triggerRejectFeedback();
+          }
           syncHud();
-        } else if (dragMovedToBoard) {
-          if (game.validPos) commitPlacementUI();
-          else { game.cancelDrag(); sound.play('cancel'); syncHud(); }
+          syncSceneNow();
         }
       }
-      dragMovedToBoard = false;
     }
   }
-  canvas.addEventListener('pointerup', function (e) { endPointer(e, false); });
-  canvas.addEventListener('pointercancel', function (e) { endPointer(e, true); });
+  canvas.addEventListener('pointerup', function (e) { endPointer(e); });
+  canvas.addEventListener('pointercancel', function (e) { endPointer(e); });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
   // ── Keyboard + Gamepad Input Hub ──
@@ -6171,8 +6506,10 @@ body.portrait .guide-sec {
         commitPlacementUI();
       } else if (has('back')) {
         game.cancelDrag();
+        clearPointerDragState();
         sound.play('cancel');
         syncHud();
+        syncSceneNow();
       }
       return;
     }
@@ -6281,8 +6618,10 @@ body.portrait .guide-sec {
     if (!game) return;
     if (game.state === GameState.DRAGGING) {
       game.cancelDrag();
+      clearPointerDragState();
       sound.play('cancel');
       syncHud();
+      syncSceneNow();
     } else {
       openPauseModal();
     }
@@ -6626,12 +6965,26 @@ body.portrait .guide-sec {
     },
     cancel: function () {
       if (screen === 'pause') { closePauseModal(); return; }
+      clearPointerDragState();
       if (game && game.state === GameState.DRAGGING) {
         game.cancelDrag();
         syncHud();
         scene3d.syncGame(game, fx, fx.timeMs * 0.001, 0);
         scene3d.render();
       }
+    },
+    drag: function () {
+      var lift = computeTouchLift();
+      var active = Boolean(game && game.state === GameState.DRAGGING);
+      return {
+        active: active,
+        idx: active ? game.dragIdx : -1,
+        liftCells: lift.liftCells,
+        liftPx: lift.liftPx,
+        floatVisible: scene3d.isFloatVisible(),
+        cursor: game ? [game.cursorR, game.cursorC] : [0, 0],
+        valid: Boolean(active && game.validPos)
+      };
     },
     setSpeed: function (ms) {
       speedSetting = Math.max(0, Number(ms) || 0);
@@ -6706,13 +7059,14 @@ body.portrait .guide-sec {
   };
   window.__BL = BL;
 
-  // ── Built-in Self-Test (?selftest=1, >= 60 checks) ──
+  // ── Built-in Self-Test (?selftest=1, >= 70 checks) ──
   function runSelfTest() {
     var details = [];
     function check(name, cond, msg) {
       details.push({ name: name, ok: Boolean(cond), msg: cond ? 'ok' : (msg || 'failed') });
     }
     var prevMuted = sound.muted;
+    var prevUiMode = uiMode;
     sound.setMuted(true);
 
     // 1-6: Piece table, groups, new names, duplicate geometry, pools, custom default
@@ -6753,7 +7107,7 @@ body.portrait .guide-sec {
     var defCust = defaultCustomConfig();
     check('custom_default_38', defCust.selectedPieces.length === 38 && defCust.bombPieceInterval === 8,
       'pieces=' + defCust.selectedPieces.length + ' interval=' + defCust.bombPieceInterval);
-    check('version_and_storage_v12', BL.version === '1.2.0' && SETTINGS_KEY === 'bombliss3d.settings.v3' && PERF_KEY === 'bombliss3d.perf.v1');
+    check('version_and_storage_v12', BL.version === '1.3.0' && SETTINGS_KEY === 'bombliss3d.settings.v3' && PERF_KEY === 'bombliss3d.perf.v1');
 
     // 7-12: Blast offsets & large bomb offsets
     check('blast_1_cross_5', blastOffsets(1).length === 5 && blastTypeName(1) === 'Cross');
@@ -7167,6 +7521,184 @@ body.portrait .guide-sec {
     } catch (e) {}
     check('bgm_play_on_gesture', gestureOk, 'gesture failed');
 
+    // 63-70: v1.3.0 Pure Touch-Friendly Checks (8 checks -> 70 total)
+    function dispatchSyntheticPointer(type, x, y, pType, pId, btn) {
+      var ev = new PointerEvent(type, {
+        clientX: x,
+        clientY: y,
+        pointerType: pType,
+        pointerId: pId,
+        button: typeof btn === 'number' ? btn : 0,
+        bubbles: true,
+        cancelable: true
+      });
+      canvas.dispatchEvent(ev);
+    }
+
+    // 63. v13_touch_lift (1440x900 & 390x844)
+    scene3d.resize(1440, 900, 56, 42);
+    var dragLiftL = BL.drag();
+    scene3d.resize(390, 844, 98, 54);
+    var dragLiftP = BL.drag();
+    handleResize();
+    check('v13_touch_lift',
+      dragLiftL.liftCells === 2.0 && dragLiftL.liftPx >= 56 &&
+      dragLiftP.liftCells === 2.0 && dragLiftP.liftPx >= 56,
+      'L=' + JSON.stringify(dragLiftL) + ' P=' + JSON.stringify(dragLiftP));
+
+    // 64. v13_invalid_release_keeps_drag (touch drag off-board + pointercancel)
+    BL.setSpeed(0);
+    BL.newGame({ difficulty: 'normal', seed: 101 });
+    handleResize();
+    var slot0 = BL.layout().params.traySlots[0];
+    var s0x = slot0[0] + slot0[2] * 0.5;
+    var s0y = slot0[1] + slot0[3] * 0.5;
+    dispatchSyntheticPointer('pointerdown', s0x, s0y, 'touch', 7, 0);
+    var pickedSnap = BL.snapshot();
+    dispatchSyntheticPointer('pointermove', 2, 2, 'touch', 7, 0);
+    dispatchSyntheticPointer('pointerup', 2, 2, 'touch', 7, 0);
+    var afterOffUp = BL.snapshot();
+    dispatchSyntheticPointer('pointerdown', 2, 2, 'touch', 7, 0);
+    dispatchSyntheticPointer('pointercancel', 2, 2, 'touch', 7, 0);
+    var afterCancelEv = BL.snapshot();
+    check('v13_invalid_release_keeps_drag',
+      pickedSnap.state === 'dragging' && pickedSnap.dragIdx === 0 &&
+      afterOffUp.state === 'dragging' && afterOffUp.dragIdx === 0 &&
+      afterCancelEv.state === 'dragging' && afterCancelEv.dragIdx === 0,
+      'picked=' + pickedSnap.state + '/' + pickedSnap.dragIdx +
+      ' up=' + afterOffUp.state + '/' + afterOffUp.dragIdx +
+      ' cancel=' + afterCancelEv.state + '/' + afterCancelEv.dragIdx);
+
+    // 65. v13_tap_invalid_keeps_drag (tap occupied cell while dragging)
+    game.grid.set(5, 5, Cell.BLOCK);
+    var occClient = scene3d.worldToClient(5 - 4.5, 0, 5 - 4.5);
+    dispatchSyntheticPointer('pointerdown', occClient.x, occClient.y, 'touch', 8, 0);
+    dispatchSyntheticPointer('pointerup', occClient.x, occClient.y, 'touch', 8, 0);
+    var afterOccTap = BL.snapshot();
+    check('v13_tap_invalid_keeps_drag',
+      afterOccTap.state === 'dragging' && afterOccTap.dragIdx === 0 &&
+      afterOccTap.cursor[0] === 5 && afterOccTap.cursor[1] === 5 && afterOccTap.validPos === false,
+      JSON.stringify({ st: afterOccTap.state, idx: afterOccTap.dragIdx, cur: afterOccTap.cursor, v: afterOccTap.validPos }));
+
+    // 66. v13_cancel_only_explicit (__BL.cancel(), same-slot re-tap toggle, #btn-cancel)
+    BL.cancel();
+    var afterBlCancel = BL.snapshot().state;
+    dispatchSyntheticPointer('pointerdown', s0x, s0y, 'touch', 9, 0);
+    dispatchSyntheticPointer('pointerup', s0x, s0y, 'touch', 9, 0);
+    var pickedAgain = BL.snapshot();
+    dispatchSyntheticPointer('pointerdown', s0x, s0y, 'touch', 10, 0);
+    dispatchSyntheticPointer('pointerup', s0x, s0y, 'touch', 10, 0);
+    var afterRetap = BL.snapshot().state;
+    dispatchSyntheticPointer('pointerdown', s0x, s0y, 'touch', 12, 0);
+    dispatchSyntheticPointer('pointerup', s0x, s0y, 'touch', 12, 0);
+    elBtnCancel.click();
+    var afterBtnCancel = BL.snapshot().state;
+    check('v13_cancel_only_explicit',
+      afterBlCancel === 'idle' &&
+      pickedAgain.state === 'dragging' && pickedAgain.dragIdx === 0 &&
+      afterRetap === 'idle' && afterBtnCancel === 'idle',
+      'bl=' + afterBlCancel + ' again=' + pickedAgain.state + ' retap=' + afterRetap + ' btn=' + afterBtnCancel);
+
+    // 67. v13_float_piece_visible (idle false, dragging true in HIGH & LOW, after place false)
+    BL.newGame({ difficulty: 'normal', seed: 102 });
+    var floatIdle = BL.drag().floatVisible;
+    BL.pick(0);
+    var floatHigh = BL.drag().floatVisible;
+    var prevLowF = BL.lowPerf();
+    BL.setLowPerf(true);
+    scene3d.syncGame(game, fx, fx.timeMs * 0.001, 0);
+    scene3d.render();
+    var floatLow = BL.drag().floatVisible;
+    BL.setLowPerf(prevLowF);
+    scene3d.syncGame(game, fx, fx.timeMs * 0.001, 0);
+    scene3d.render();
+    var placedF = false;
+    for (var fr2 = 0; fr2 < 10 && !placedF; fr2++) {
+      for (var fc2 = 0; fc2 < 10 && !placedF; fc2++) {
+        if (game.grid.canPlace(game.dragged.blocks, fr2, fc2)) {
+          BL.moveTo(fr2, fc2);
+          placedF = BL.place();
+          while (game.state === GameState.EXPLODING) BL.advanceWave();
+        }
+      }
+    }
+    var floatAfter = BL.drag().floatVisible;
+    check('v13_float_piece_visible',
+      floatIdle === false && floatHigh === true && floatLow === true && placedF && floatAfter === false,
+      'idle=' + floatIdle + ' high=' + floatHigh + ' low=' + floatLow + ' after=' + floatAfter);
+
+    // 68. v13_touch_targets (tray hit rects >= 44x44 & non-overlapping, touch buttons >= 44, board tolerance 0.6 vs 0.25)
+    function hitsValid(rects) {
+      if (rects.length !== 3) return false;
+      for (var a = 0; a < 3; a++) {
+        if (rects[a][2] < 44 || rects[a][3] < 44) return false;
+        for (var b = a + 1; b < 3; b++) {
+          if (rectOverlap(rects[a], rects[b])) return false;
+        }
+      }
+      return true;
+    }
+    scene3d.resize(1440, 900, 56, 42);
+    var hitsL = scene3d.trayHitRects();
+    scene3d.resize(390, 844, 98, 54);
+    var hitsP = scene3d.trayHitRects();
+    handleResize();
+    uiMode = 'touch';
+    syncHud();
+    var rPlace = elBtnPlace.getBoundingClientRect();
+    var rCancel = elBtnCancel.getBoundingClientRect();
+    var rPause = elHudPause.getBoundingClientRect();
+    var rSound = elHudSound.getBoundingClientRect();
+    var btns44 = rPlace.height >= 44 && rPlace.width >= 44 &&
+      rCancel.height >= 44 && rCancel.width >= 44 &&
+      rPause.height >= 44 && rPause.width >= 44 &&
+      rSound.height >= 44 && rSound.width >= 44;
+    var edgePt = scene3d.worldToClient(-5.4, 0, 0.5);
+    var edgeTouchHit = scene3d.hitTestBoard(edgePt.x, edgePt.y, 0, TOUCH_BOARD_TOL);
+    var edgeMouseHit = scene3d.hitTestBoard(edgePt.x, edgePt.y, 0, MOUSE_BOARD_TOL);
+    var boardTolOk = Boolean(edgeTouchHit && edgeTouchHit.c === 0 && edgeTouchHit.r === 5) && edgeMouseHit === null;
+    check('v13_touch_targets',
+      hitsValid(hitsL) && hitsValid(hitsP) && btns44 && boardTolOk,
+      'hitsL=' + hitsValid(hitsL) + ' hitsP=' + hitsValid(hitsP) + ' btns44=' + btns44 +
+      ' placeH=' + Math.round(rPlace.height) + ' cancelH=' + Math.round(rCancel.height) +
+      ' pauseH=' + Math.round(rPause.height) + ' soundH=' + Math.round(rSound.height) +
+      ' tol=' + JSON.stringify(edgeTouchHit) + '/' + JSON.stringify(edgeMouseHit));
+
+    // 69. v13_mouse_invalid_keeps_drag
+    BL.newGame({ difficulty: 'normal', seed: 103 });
+    handleResize();
+    var mSlot0 = BL.layout().params.traySlots[0];
+    var ms0x = mSlot0[0] + mSlot0[2] * 0.5;
+    var ms0y = mSlot0[1] + mSlot0[3] * 0.5;
+    dispatchSyntheticPointer('pointerdown', ms0x, ms0y, 'mouse', 11, 0);
+    dispatchSyntheticPointer('pointermove', 2, 2, 'mouse', 11, 0);
+    dispatchSyntheticPointer('pointerup', 2, 2, 'mouse', 11, 0);
+    var afterMouseOff = BL.snapshot();
+    BL.cancel();
+    check('v13_mouse_invalid_keeps_drag',
+      afterMouseOff.state === 'dragging' && afterMouseOff.dragIdx === 0,
+      'state=' + afterMouseOff.state + ' idx=' + afterMouseOff.dragIdx);
+
+    // 70. v13_strings_111 (4 langs x 111 keys + updated v1.3 touch copy)
+    var v13StringsOk = i18nAllOk &&
+      I18N.en['hint.dragging.touch'].indexOf('stays in hand') >= 0 &&
+      I18N['zh-Hant']['hint.dragging.touch'].indexOf('留在手上') >= 0 &&
+      I18N['zh-Hans']['hint.dragging.touch'].indexOf('留在手上') >= 0 &&
+      I18N.ja['hint.dragging.touch'].indexOf('手元に残る') >= 0 &&
+      I18N.en['guide.s2b'].indexOf('CANCEL') >= 0 &&
+      I18N['zh-Hant']['guide.s2b'].indexOf('CANCEL') >= 0 &&
+      I18N['zh-Hans']['guide.s2b'].indexOf('CANCEL') >= 0 &&
+      I18N.ja['guide.s2b'].indexOf('CANCEL') >= 0 &&
+      I18N.en['hint.idle.touch'].indexOf('drag and drop') >= 0;
+    check('v13_strings_111', v13StringsOk, 'enDrag=' + I18N.en['hint.dragging.touch']);
+
+    // Restore pointer & UI state cleanly
+    clearPointerDragState();
+    touchPointers = {};
+    orbitPointer = null;
+    uiMode = prevUiMode;
+    handleResize();
+    syncHud();
     sound.setMuted(prevMuted);
 
     var pass = 0, fail = 0;

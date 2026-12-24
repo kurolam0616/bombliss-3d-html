@@ -9,12 +9,12 @@ guide and a generated background-music loop.
 ![Gameplay](screenshots/07-game-casual-ja-landscape.png)
 
 > **Play:** open [`Bombliss-3D.html`](Bombliss-3D.html) in Chrome / Edge / Firefox / Safari (desktop or mobile),
-> or grab the same file from the **Releases** page. That single 1.7 MB file contains everything
+> or grab the same file from the **Releases** page. That single 1.76 MB file contains everything
 > (Three.js r128, the game, 111 strings × 4 languages, and the 58-second BGM loop as base64).
 
 ---
 
-## Features (v1.2.0)
+## Features (v1.3.0)
 
 ### Game
 - 10 × 10 board, no gravity, **no rotation**; 3 pieces in the tray, place one per turn.
@@ -42,7 +42,8 @@ guide and a generated background-music loop.
 - **Low-performance mode**: `?lowperf=1|0`, a `QUALITY` chip in the UI, and auto-detection
   (>26 ms average frame time, ≤2 cores, or ≤2 GB device memory) → toast + remember choice.
   LOW = 0.75 pixel ratio, no shadows, no anti-alias, plain boxes, no embers, ~30 fps cap.
-- Keyboard, touch/pointer (tap or drag), and gamepad input. `prefers-reduced-motion` respected.
+- **Touch-friendly controls**: while dragging, the piece floats above your finger (the drop target sits 2 cells / ≥56 px above the fingertip) and a ghost shows on the board; releasing on an invalid spot or tapping an occupied cell never cancels the piece — it stays in hand so you can drag again (only CANCEL / Esc / gamepad B / tapping the same tray slot puts it back). Tray and board hit areas are enlarged, every touch button is ≥ 44 px.
+- Keyboard, touch/pointer (tap-tap or drag-and-drop), and gamepad input. `prefers-reduced-motion` respected.
 
 ### Languages (formal written Chinese / English / Japanese)
 - **繁體中文 · 简体中文 · English · 日本語** — 111 keys each, switchable live from the title screen;
@@ -61,9 +62,9 @@ guide and a generated background-music loop.
 | Action | Keyboard | Touch / mouse | Gamepad |
 |---|---|---|---|
 | Pick a piece | ←→ / Q E / Tab | tap tray piece | D-pad |
-| Move | arrows / WASD | drag or tap a cell | stick / D-pad |
-| Place | Enter / Space | release, or tap PLACE | A |
-| Cancel | Esc | CANCEL | B |
+| Move | arrows / WASD | drag (piece floats above your finger) or tap a cell | stick / D-pad |
+| Place | Enter / Space | release on a valid cell, or tap it | A |
+| Cancel | Esc | CANCEL button (an invalid drop just keeps the piece in hand) | B |
 | Pause | P | PAUSE | Start |
 | Sound / Music | M / B | SOUND · MUSIC chips | Y |
 | Language | L | language chips | — |
@@ -84,10 +85,11 @@ window.__BL // newGame, snapshot, pick, moveTo, place, advanceWave, tapPiece, ta
 
 | Check | Result |
 |---|---|
-| `?selftest=1` | **62 / 62** assertions, `[ready] Bombliss-3D 1.2.0`, 0 console errors |
+| `?selftest=1` | **70 / 70** assertions, `[ready] Bombliss-3D 1.3.0`, 0 console errors |
 | Logic parity vs the reference core | 7 seeded traces, **463 actions** × 20 snapshot fields → **0 mismatch** |
 | Big-bomb rendering vs board state | 46 merged states → greedy 2×2 cover → 0 mismatch |
 | i18n | 4 × 111 strings match `verification/i18n/strings.json` exactly; live switching; no overflow |
+| Touch (CDP touch events, 390×844 & 1440×900) | drag lift = 2 cells (60 px portrait / 136 px landscape), floating piece visible, invalid release keeps `dragging` (turn count stays 0), occupied-cell tap keeps the piece, CANCEL / re-tap slot / Esc cancel, tray hit padding + board border tolerance, touch buttons ≥ 44 px, mouse path matches |
 | Layout | 1440×900 landscape and 390×844 portrait: board + tray inside viewport, no overlap |
 | Low-performance | pixel ratio 0.75, shadows off, 17 draw calls (HIGH 18), flames still visible |
 | BGM | `<audio loop>` data-URI mp3, 58 s, plays after first gesture, toggle persisted |
@@ -102,6 +104,7 @@ Bombliss-3D.html               the game (single file, 1.7 MB)
 screenshots/                   UI screenshots (EN / 简中 / 日本語, landscape + portrait)
 docs/RULES.md                  canonical game rules (v1.0 → v1.2 deltas)
 docs/SPEC-v1.2.md              spec for v1.2 (difficulty, i18n, guide, BGM, hooks/selftest)
+docs/SPEC-v1.3.md              spec for v1.3 (touch-friendly controls)
 verification/                  test scripts, reports, i18n tables, BGM generator + metadata
 ```
 
@@ -118,6 +121,9 @@ verification/                  test scripts, reports, i18n tables, BGM generator
 
 ## Version history
 
+- **v1.3.0** — touch-friendly controls: 2-cell `lift` + floating piece above the finger, invalid drop no longer cancels
+  (the piece stays in hand; only CANCEL / Esc / B / re-tap puts it back), larger tray/board hit areas and ≥ 44 px touch buttons,
+  updated touch hints in 4 languages, 70 selftest assertions.
 - **v1.2.0** — difficulty rework (`casual / normal / expert`), CASUAL gains 5-block shapes from turn 21,
   all-bomb interval 5→8, 4-language i18n, illustrated how-to-play guide, embedded 58 s BGM, storage v3 (migrates v2).
 - **v1.1.1** — cube-shaped bombs (bevelled cube + cap + fuse + spark), one big cube bomb for 2×2 merges.
